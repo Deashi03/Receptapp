@@ -8,6 +8,7 @@ import { exportBackup, exportImageAnalysis, exportRecipes } from '../../src/stor
 import { previewImport, restoreExtras, runImport, type ConflictChoice, type PackagePreview } from '../../src/storage/importPackage'
 import { addImage, addToShopping, createCollection, deleteRecipes, restore, saveEdit, saveSettings, setFavorite, toggleInCollection, updateImages } from '../../src/storage/library'
 import { LIMITS, unsafePath } from '../../src/storage/zip'
+import { entriesFromRecipe } from '../../src/domain/shopping/shopping'
 
 const EX = 'examples/example-recipe-package'
 const file = (p: string) => new Uint8Array(readFileSync(p))
@@ -126,6 +127,12 @@ describe('dubbletter och uppdatering', () => {
     other.steps[0].text = 'Helt annat.'
     expect((await preview(pack([other]))).candidates[0].duplicate?.kind).toBe('title')
   })
+  it('känner igen en nyare version av samma recept', async () => {
+    const at = (updatedAt: string) => pack([{ ...changed(), updatedAt }])
+    expect((await preview(at('2099-01-01T00:00:00Z'))).candidates[0].duplicate).toMatchObject({ kind: 'id', newer: true })
+    expect((await preview(at('2001-01-01T00:00:00Z'))).candidates[0].duplicate).toMatchObject({ kind: 'id', newer: false })
+    expect((await preview(pack([examples[0]]))).candidates[0].duplicate).toMatchObject({ kind: 'id', newer: false })
+  })
   it('behåller befintligt som standard', async () => {
     const r = await install(pack([changed()]))
     expect(r.kept).toHaveLength(1)
@@ -183,8 +190,8 @@ describe('säkerhetskopia', () => {
     await setFavorite(SOUP, true)
     const c = await createCollection('Soppor')
     await toggleInCollection(c, SOUP)
-    await addToShopping(rec.recipe, 6)
-    await saveSettings({ staples: ['salt'], tempo: 'calm' })
+    await addToShopping(entriesFromRecipe(rec.recipe, 6, 1))
+    await saveSettings({ staples: ['salt'], tempo: 'calm', shoppingReminders: ['Toalettpapper'], shoppingActive: true })
     const strip = async () => ({
       recipes: (await db.recipes.toArray()).map(({ rev: _r, ...r }) => ({ ...r, recipe: { ...r.recipe, images: r.recipe.images.map((i) => ({ ...i, path: '' })) } })),
       originals: (await db.originals.toArray()).map((o) => o.recipe.titleSv),
@@ -203,7 +210,7 @@ describe('säkerhetskopia', () => {
 
     expect(await strip()).toEqual(before)
     expect(await db.shopping.count()).toBe(shopping)
-    expect(await db.settings.get('settings')).toMatchObject({ staples: ['salt'], tempo: 'calm' })
+    expect(await db.settings.get('settings')).toMatchObject({ staples: ['salt'], tempo: 'calm', shoppingReminders: ['Toalettpapper'], shoppingActive: false })
     expect((await db.images.get([SOUP, img]))!.data.byteLength).toBe(6)
     await restore(SOUP)
     expect((await db.recipes.get(SOUP))!.recipe.titleSv).toBe(examples[1].titleSv)

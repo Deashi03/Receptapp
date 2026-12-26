@@ -92,6 +92,27 @@ describe('pris', () => {
     const empty = calculatePrice(recipeWith([{ id: 'a', name: 'A', amount: 1, unit: 'g' }]), 4)
     expect(empty).toMatchObject({ status: 'missing', ingredientCost: null, perServing: null })
   })
+  it('visar aldrig en delsumma som hela priset när mängder saknas', () => {
+    const price = { productName: 'X', options: [{ amount: 100, unit: 'g' as const, priceSek: 40 }] }
+    const ing = (id: string, amount: number | null) => ({ id, name: id, amount, unit: amount ? ('g' as const) : null, price })
+    const some = calculatePrice(recipeWith([ing('a', 100), ing('b', 100), ing('c', null)]), 4)
+    expect(some).toMatchObject({ status: 'partial', ingredientCost: 80, missing: ['c'] })
+    // En carbonara där bara äggen har en mängd ska inte se billig ut.
+    const mostly = calculatePrice(recipeWith([ing('a', 100), ing('b', null), ing('c', null)]), 4)
+    expect(mostly).toMatchObject({ status: 'missing', ingredientCost: null, purchaseCost: null, perServing: null })
+  })
+  it('köper en förpackning när samma vara står på flera rader', () => {
+    const price = { productName: 'Ägg', options: [{ amount: 12, unit: 'st' as const, priceSek: 36 }] }
+    const r = recipeWith([{ id: 'a', name: 'Ägg', amount: 4, unit: 'st', price }, { id: 'b', name: 'Äggula', amount: 8, unit: 'st', price }])
+    const p = calculatePrice(r, 4)
+    expect(p.ingredientCost).toBeCloseTo(36)
+    expect(p.purchaseCost).toBe(36)
+  })
+  it('räknar inte vatten som en vara utan pris', () => {
+    const price = { productName: 'X', options: [{ amount: 100, unit: 'g' as const, priceSek: 40 }] }
+    const r = recipeWith([{ id: 'a', name: 'Ris', amount: 100, unit: 'g', price }, { id: 'v', name: 'Vatten', amount: 6, unit: 'dl' }])
+    expect(calculatePrice(r, 4)).toMatchObject({ status: 'complete', excluded: ['Vatten'] })
+  })
   it('ignorerar utgångna erbjudanden och inkompatibla enheter', () => {
     const o = { ...opts.options[0], offerValidUntil: '2020-01-01' }
     expect(choosePackages({ amount: 1, unit: 'g' }, { options: [o] }, none)).toBeNull()

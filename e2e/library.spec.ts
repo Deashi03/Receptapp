@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { CHICKEN, open, photo, pick, SOUP, withExamples } from './helpers'
+import { addAll, CHICKEN, open, photo, pick, SOUP, withExamples } from './helpers'
 
 test('importerar paket, visar bilder och räknar om portioner i hela receptet', async ({ page }) => {
   await open(page, '/importera')
@@ -139,24 +139,107 @@ test('samlingar och inköpslista', async ({ page }) => {
   await page.getByRole('button', { name: 'Skapa' }).click()
   await expect(page.getByLabel('Vardag')).toBeChecked()
   await page.getByRole('button', { name: 'Klar' }).click()
-  await page.getByRole('button', { name: 'Lägg i inköp' }).click()
+  await addAll(page)
   await open(page, `/recept/${SOUP}`)
-  await page.getByRole('button', { name: 'Lägg i inköp' }).click()
-  await expect(page.getByText(/ligger i inköpslistan/)).toBeVisible()
-  await open(page, '/inkop')
-  await expect(page.getByText('6 st Vitlöksklyftor')).toBeVisible()
+  await addAll(page)
+  await page.getByRole('button', { name: 'Visa listan' }).click()
+  await expect(page.getByText('Vitlöksklyftor, 6 st')).toBeVisible()
   await page.getByRole('button', { name: 'Ändra Vitlöksklyftor' }).click()
   await expect(page.getByRole('dialog')).toContainText('Ingefärskyckling med ris, 4 portioner: 2 st')
   await page.keyboard.press('Escape')
   await page.getByRole('listitem').filter({ hasText: 'Ingefärskyckling' }).getByRole('button', { name: 'Ta bort' }).click()
-  await expect(page.getByText('4 st Vitlöksklyftor')).toBeVisible()
-  await page.getByRole('checkbox', { name: /Vitlöksklyftor/ }).click()
-  await expect(page.getByRole('heading', { name: 'Avbockat' })).toBeVisible()
-  await page.reload()
-  await expect(page.getByRole('heading', { name: 'Avbockat' })).toBeVisible()
+  await expect(page.getByText('Vitlöksklyftor, 4 st')).toBeVisible()
   await open(page, '/samlingar')
   await page.getByRole('link', { name: 'Vardag' }).click()
   await expect(page.locator('.card')).toHaveCount(1)
+})
+
+test('från recept till färdig handling', async ({ page }) => {
+  await withExamples(page)
+  await open(page, `/recept/${CHICKEN}`)
+  await page.getByRole('button', { name: 'Lägg till i inköpslista' }).click()
+  const pickDialog = page.getByRole('dialog', { name: 'Vad behöver du köpa?' })
+  const boxes = pickDialog.getByRole('checkbox')
+  const total = await boxes.count()
+  for (const b of await boxes.all()) await expect(b).toBeChecked()
+  await pickDialog.getByRole('checkbox', { name: /Jasminris/ }).uncheck()
+  await pickDialog.getByRole('button', { name: `Lägg till ${total - 1} varor i listan` }).click()
+  await page.getByRole('button', { name: 'Visa listan' }).click()
+  await expect(page.getByRole('heading', { name: 'Inköpslista' })).toBeVisible()
+  await expect(page.getByText(/Kycklinglårfilé/)).toBeVisible()
+  await expect(page.getByText(/Jasminris/)).toHaveCount(0)
+
+  await page.getByLabel('Lägg till en vara').fill('Fin honung')
+  await page.getByRole('button', { name: 'Lägg till', exact: true }).click()
+  await expect(page.getByRole('button', { name: /^Ändra .*onung/ })).toHaveCount(1)
+
+  await page.getByRole('button', { name: 'Börja handla' }).click()
+  const ask = page.getByRole('dialog', { name: 'Har du det här?' })
+  await ask.getByRole('button', { name: 'Toalettpapper' }).click()
+  await ask.getByLabel('Lägg till en vara att komma ihåg').fill('Kattmat')
+  await ask.getByRole('button', { name: 'Lägg till varan' }).click()
+  await ask.getByRole('button', { name: 'Redigera' }).click()
+  await ask.getByRole('button', { name: 'Ta bort Kaffe' }).click()
+  await ask.getByRole('button', { name: 'Färdig' }).click()
+  await ask.getByRole('button', { name: 'Lägg till 2 och börja handla' }).click()
+
+  await expect(page.getByRole('heading', { name: 'Handla' })).toBeVisible()
+  await expect(page.getByRole('checkbox', { name: 'Kattmat' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Klar' })).toHaveCount(0)
+  await page.getByRole('checkbox', { name: 'Kattmat' }).click()
+  await expect(page.getByRole('heading', { name: 'Avbockat' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Avbockat' })).toBeVisible()
+  const left = page.getByRole('checkbox', { checked: false })
+  while (await left.count()) {
+    const n = await left.count()
+    await left.first().click()
+    await expect(left).toHaveCount(n - 1)
+  }
+  await page.getByRole('button', { name: 'Klar' }).click()
+  await expect(page.getByText('Listan är tom.', { exact: false })).toBeVisible()
+
+  // Påminnelserna finns kvar till nästa gång, men listan börjar om.
+  await page.getByLabel('Lägg till en vara').fill('Mjölk')
+  await page.getByRole('button', { name: 'Lägg till', exact: true }).click()
+  await page.getByRole('button', { name: 'Börja handla' }).click()
+  await expect(ask.getByRole('button', { name: 'Kattmat' })).toHaveAttribute('aria-pressed', 'false')
+  await expect(ask.getByRole('button', { name: 'Kaffe' })).toHaveCount(0)
+  await expect(ask.getByRole('button', { name: /Mjölk/ })).toBeDisabled()
+})
+
+test('tillbaka finns på alla undersidor och går dit man kom ifrån', async ({ page }) => {
+  await withExamples(page)
+  const back = page.getByRole('button', { name: 'Tillbaka' })
+  await expect(back).toHaveCount(0)
+  await page.getByRole('link', { name: 'Sök' }).click()
+  await expect(back).toBeVisible()
+  await page.getByRole('link', { name: /Ingefärskyckling/ }).first().click()
+  await page.getByRole('link', { name: 'Redigera' }).click()
+  await page.getByRole('button', { name: 'Avbryt' }).click()
+  await expect(page.getByRole('heading', { name: 'Ingefärskyckling med ris' })).toBeVisible()
+  await back.click()
+  await expect(page).toHaveURL(/#\/sok/)
+  for (const path of ['/samlingar', '/inkop', '/importera', '/installningar', `/recept/${CHICKEN}/bilder`, `/recept/${CHICKEN}/starta`]) {
+    await open(page, path)
+    await expect(back).toBeVisible()
+  }
+})
+
+test('en nyare receptfil ersätter den gamla utan extra val', async ({ page }) => {
+  await withExamples(page)
+  const { strFromU8, strToU8, unzipSync, zipSync } = await import('fflate')
+  const files = unzipSync(new Uint8Array(readFileSync('public/ai/exempelpaket.zip')))
+  const path = Object.keys(files).find((f) => f.startsWith('recipes/') && f.includes(CHICKEN))!
+  const r = JSON.parse(strFromU8(files[path])) as { titleSv: string; updatedAt: string }
+  files[path] = strToU8(JSON.stringify({ ...r, titleSv: 'Nya kycklingen', updatedAt: '2099-01-01T00:00:00Z' }))
+  await open(page, '/importera')
+  await pick(page, 'Välj fil', 'ny.zip', Buffer.from(zipSync(files)), 'application/zip')
+  await expect(page.getByText('Ny version av ett recept du har: Ingefärskyckling med ris.')).toBeVisible()
+  await page.getByRole('button', { name: 'Ersätt 1 recept' }).click()
+  await page.getByRole('link', { name: 'Till recepten' }).click()
+  await expect(page.locator('.card')).toHaveCount(2)
+  await expect(page.getByRole('link', { name: /Nya kycklingen/ })).toBeVisible()
 })
 
 test('säkerhetskopia går att återställa i en tom webbläsare', async ({ page, browser }) => {

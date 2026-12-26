@@ -1,6 +1,6 @@
 # Receptapp
 
-En privat digital kokbok och matlagningsassistent för iPhone, iPad och dator. Version 0.1.0.
+En privat digital kokbok och matlagningsassistent för iPhone, iPad och dator. Version 0.1.1.
 
 - Samla recept från kokböcker, foton, PDF:er och länkar. En AI gör om källan till ett receptpaket som appen läser.
 - Allt visas på svenska, med mängder som följer valt antal portioner, även inne i stegen.

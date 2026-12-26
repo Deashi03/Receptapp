@@ -11,6 +11,12 @@ export async function withExamples(page: Page) {
   await expect(page.locator('.card')).toHaveCount(2)
 }
 export const open = (page: Page, path: string) => page.goto(`./#${path}`)
+/** Lägger hela receptet på inköpslistan. */
+export async function addAll(page: Page) {
+  await page.getByRole('button', { name: 'Lägg till i inköpslista' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: /^Lägg till \d+ varor/ }).click()
+  await expect(page.getByText(/ligger i inköpslistan/)).toBeVisible()
+}
 export const pick = (page: Page, label: string, name: string, content: string | Buffer, mimeType = 'application/json') =>
   page.getByLabel(label, { exact: true }).setInputFiles({ name, mimeType, buffer: Buffer.from(content) })
 

@@ -484,6 +484,8 @@ Ingen permanent tillagningshistorik, statistik över antal tillagningar eller kr
 
 ## 13. Inköpslista
 
+> **Ändrat i 0.1.1 av produktägaren.** Ingredienserna väljs i en dialog där alla är förvalda. Samma råvara blir alltid en rad, oavsett kvalitet, skärning eller mått. "Börja handla" visar först den redigerbara listan "Har du det här?" och gör sedan inköpslistan till en checklista. "Klar" tömmer listan när allt är avbockat. Märken visas aldrig.
+
 Bygg en enkel men verkligt fungerande inköpslista. Från detaljvyn kan receptets valda antal portioner läggas till. Stöd flera olika recept samtidigt. Sortera per svensk butiksavdelning (frukt/grönt, mejeri, kött/fisk, torrvaror, frys, övrigt) och låt osäkra varor hamna i övrigt. Kryssa av och ändra mängd; allt sparas lokalt.
 
 Slå samman säkert kompatibla råvaror i gemensamma metriska enheter, t.ex. 100 g + 200 g + 150 g gul lök = 450 g. Konvertera bara enheter när en rimlig omvandlingsgrund finns. Blanda inte färsk och torkad eller produkter med väsentligt olika specifikation om det inte är avsiktligt. Ha möjlighet att visa vilka recept en post härrör från, och ta bort en receptpost utan att förstöra andra mängder. Lägg till egna manuella poster. Inköpskostnad för hela förpackningar kan här visas separat om prissättningen räcker; delbelopp och källor tydliga.

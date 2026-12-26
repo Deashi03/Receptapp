@@ -1,4 +1,4 @@
-import { Minus, Plus } from 'lucide-react'
+import { Minus, Plus, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 // Dialoger och korta meddelanden, åtkomliga från hela appen.
@@ -85,7 +85,10 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
       onClick={(e) => e.target === ref.current && onClose()}
     >
       <div className="stack">
-        <h2 id={id}>{title}</h2>
+        <div className="row nowrap between dialog-head">
+          <h2 id={id} className="wrap">{title}</h2>
+          <button type="button" className="icon-btn" aria-label="Stäng" onClick={onClose}><X size={24} /></button>
+        </div>
         {children}
       </div>
     </dialog>

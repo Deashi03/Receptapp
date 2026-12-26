@@ -56,7 +56,7 @@ Därför kan priset per portion skilja sig mellan 4 och 8 portioner. Exempel med
 | 400 g | 500 g | 20 kr | 400 × 20/500 = 16 kr |
 | 800 g | 1 kg | 30 kr | 800 × 30/1000 = 24 kr |
 
-Saknas pris för någon vara visas en delsumma med "minst". Valfria varor och varor utan exakt mängd ingår inte och räknas upp. I intervall används mitten för kostnad och övre gränsen i inköpslistan. Importerade scenarier (`priceScenarios`) används bara för exakt samma portionsantal, när råvarupriserna inte räcker.
+Saknas pris eller mängd för någon vara visas en delsumma med "minst". Saknas det för fler varor än det finns för visas ingen summa alls. Valfria varor, varor "efter smak" och vatten ingår inte. I intervall används mitten för kostnad och övre gränsen i inköpslistan. Importerade scenarier (`priceScenarios`) används bara för exakt samma portionsantal, när råvarupriserna inte räcker.
 
 ## Näring
 

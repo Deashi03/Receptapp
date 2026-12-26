@@ -23,6 +23,7 @@ npm run typecheck && npm run lint && npm test && npm run e2e
 | Redigering, anteckning, återställning | `library.spec.ts`, `import-export.test.ts` |
 | Eget foto, bildunderlag, AI-förslag | `library.spec.ts`, `search-shopping-edit.test.ts` |
 | Råvarusökning och inköpslista | `search-shopping-edit.test.ts`, `library.spec.ts` |
+| Tillbaka-knappen | `back.test.ts`, `library.spec.ts` |
 | Ris, kyckling och sås (11.6), wok, en platta | `planning.test.ts` |
 | Trasig plan ger varning och steg för steg | `planning.test.ts`, `cooking.spec.ts` |
 | Utgången timer betyder kontroll, mer tid flyttar inte timers | `session.test.ts`, `cooking.spec.ts` |

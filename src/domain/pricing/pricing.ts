@@ -1,6 +1,7 @@
 import { calculableAmount, scaleIngredient } from '../ingredients/scaling'
 import { baseUnit, convert, dimensionOf, toBase, type Conversion } from '../ingredients/units'
-import { allIngredients, type Price, type Recipe, type Unit } from '../recipe/schema'
+import { identify, isWater } from '../shopping/identity'
+import { allIngredients, type Ingredient, type Price, type Recipe, type Unit } from '../recipe/schema'
 
 export const SCENARIO_SERVINGS = [2, 4, 6, 8, 10] as const
 
@@ -73,7 +74,7 @@ export function choosePackages(
 export interface PriceLine {
   ingredientId: string
   name: string
-  status: 'priced' | 'missing' | 'stale' | 'incompatible' | 'excluded'
+  status: 'priced' | 'missing' | 'stale' | 'incompatible' | 'unquantified' | 'excluded'
   choice: PackageChoice | null
   price: Price | null
 }
@@ -95,14 +96,27 @@ export interface PriceResult {
   oldestDate: string | null
 }
 
+function purchaseOf(uses: { need: { amount: number; unit: Unit }; ing: Ingredient }[], on: string): number {
+  const { need, ing } = uses[0]
+  const amount = uses.reduce((s, u) => s + toBase(u.need.amount, u.need.unit), 0) / toBase(1, need.unit)
+  return choosePackages({ amount, unit: need.unit }, ing.price!, ing, on)!.purchaseCost
+}
+
 export function calculatePrice(recipe: Recipe, servings: number, on = today()): PriceResult {
   const lines: PriceLine[] = []
+  /** Samma råvara på flera rader delar förpackning, t.ex. soja i både sås och tillbehör. */
+  const buy = new Map<string, { need: { amount: number; unit: Unit }; ing: Ingredient }[]>()
   for (const ing of allIngredients(recipe)) {
     const line = (status: PriceLine['status'], choice: PackageChoice | null = null) =>
       lines.push({ ingredientId: ing.id, name: ing.name, status, choice, price: ing.price })
     const scaled = scaleIngredient(ing, servings, recipe.servings.base)
-    if (ing.optional || scaled.amount === null || ing.scaling.type === 'toTaste') {
+    if (ing.optional || ing.scaling.type === 'toTaste' || isWater(ing.normalizedName ?? ing.name)) {
       line('excluded')
+      continue
+    }
+    if (scaled.amount === null) {
+      // Receptet behöver varan men säger inte hur mycket. Då är summan inte fullständig.
+      line('unquantified')
       continue
     }
     if (!ing.price) line('missing')
@@ -111,6 +125,11 @@ export function calculatePrice(recipe: Recipe, servings: number, on = today()): 
       const need = calculableAmount(ing, servings, recipe.servings.base)
       const choice = need && choosePackages(need, ing.price, ing, on)
       line(choice ? 'priced' : 'incompatible', choice)
+      if (choice) {
+        const { base, state } = identify(ing.normalizedName ?? ing.name, ing.specification)
+        const k = `${base}|${state}|${dimensionOf(need.unit)}`
+        buy.set(k, [...(buy.get(k) ?? []), { need, ing }])
+      }
     }
   }
   const priced = lines.filter((l) => l.status === 'priced')
@@ -120,7 +139,7 @@ export function calculatePrice(recipe: Recipe, servings: number, on = today()): 
     servings,
     status: priced.length === 0 ? 'missing' : lacking.length ? 'partial' : 'complete',
     ingredientCost: priced.length ? priced.reduce((s, l) => s + l.choice!.ingredientCost, 0) : null,
-    purchaseCost: priced.length ? priced.reduce((s, l) => s + l.choice!.purchaseCost, 0) : null,
+    purchaseCost: priced.length ? [...buy.values()].reduce((s, uses) => s + purchaseOf(uses, on), 0) : null,
     perServing: null,
     lines,
     missing: lacking.map((l) => l.name),
@@ -130,6 +149,12 @@ export function calculatePrice(recipe: Recipe, servings: number, on = today()): 
     estimateBasis: null,
     stores: [...new Set(used.map((p) => p.store ?? 'butik ej angiven'))],
     oldestDate: used.map((p) => p.date).filter((d): d is string => !!d).sort()[0] ?? null,
+  }
+  // När de flesta varorna saknar underlag säger delsumman inget om vad rätten kostar.
+  if (result.status === 'partial' && priced.length < lacking.length) {
+    result.status = 'missing'
+    result.ingredientCost = null
+    result.purchaseCost = null
   }
   if (result.status !== 'complete') {
     const s = recipe.priceScenarios.find((x) => x.servings === servings && !x.stale && x.ingredientCostSek !== null)
