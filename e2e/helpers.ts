@@ -6,7 +6,9 @@ export const SOUP = 'exempel-tomatsoppa'
 export async function withExamples(page: Page) {
   await page.goto('./')
   await page.getByRole('button', { name: 'Prova med två exempelrecept' }).click()
-  await expect(page.getByRole('heading', { name: 'Ingefärskyckling med ris' })).toBeVisible()
+  // Recepten sparas ett i taget. Vänta tills hela importen är klar innan något laddas om.
+  await expect(page.getByText('Exempelrecepten är tillagda.')).toBeVisible()
+  await expect(page.locator('.card')).toHaveCount(2)
 }
 export const open = (page: Page, path: string) => page.goto(`./#${path}`)
 export const pick = (page: Page, label: string, name: string, content: string | Buffer, mimeType = 'application/json') =>
