@@ -1,4 +1,4 @@
-import { BookOpen, FolderHeart, Search, ShoppingBasket } from 'lucide-react'
+import { BookOpen, ChevronLeft, FolderHeart, Search, ShoppingBasket } from 'lucide-react'
 import { lazy, Suspense, useEffect } from 'react'
 import { createHashRouter, Link, NavLink, Outlet, RouterProvider, useLocation, useRouteError } from 'react-router'
 import { Overlays, useNow } from '../components/ui'
@@ -7,6 +7,7 @@ import { timerView } from '../domain/planning/timers'
 import { formatClock } from '../domain/recipe/time'
 import { LibraryPage } from '../features/library/LibraryPage'
 import { RecipePage } from '../features/recipes/RecipePage'
+import { rememberPage, useGoBack } from './back'
 import { SessionProvider, useSession } from './SessionContext'
 
 const SearchPage = lazy(() => import('../features/library/SearchPage').then((m) => ({ default: m.SearchPage })))
@@ -53,13 +54,25 @@ function SessionBar({ session }: { session: Session }) {
   )
 }
 
+function TopBar({ pathname }: { pathname: string }) {
+  const back = useGoBack()
+  return (
+    <div className="topbar">
+      <button className="back" onClick={() => back(pathname)}><ChevronLeft size={26} aria-hidden />Tillbaka</button>
+    </div>
+  )
+}
+
 function Layout() {
   const { pathname } = useLocation()
   const { session } = useSession()
   const cooking = pathname === '/laga'
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  // Startsidan är överst. Matlagningsvyn har sin egen tillbakaknapp.
+  const withBack = pathname !== '/' && !cooking
+  useEffect(() => { rememberPage(pathname); window.scrollTo(0, 0) }, [pathname])
   return (
-    <div className={`app ${cooking ? 'cooking' : ''} ${session && !cooking ? 'has-session' : ''}`}>
+    <div className={`app ${cooking ? 'cooking' : ''} ${session && !cooking ? 'has-session' : ''} ${withBack ? 'with-back' : ''}`}>
+      {withBack && <TopBar pathname={pathname} />}
       <main>
         <Suspense fallback={<div className="page" aria-busy="true" />}>
           <Outlet />

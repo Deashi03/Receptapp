@@ -96,11 +96,15 @@ const WHY = { id: 'Receptet finns redan', content: 'Samma innehåll finns redan'
 function PackageView({ p, onDone }: { p: PackagePreview; onDone: (r: ImportResult) => void }) {
   const ok = p.candidates.filter((c) => c.recipe)
   const bad = p.candidates.filter((c) => !c.recipe)
-  const [choices, setChoices] = useState(() => new Map<string, ConflictChoice | 'skip'>(ok.map((c) => [c.key, c.duplicate ? 'keep' : 'copy'])))
+  // En nyare version av ett recept ersätter den gamla. Har du själv ändrat receptet får du välja.
+  const [choices, setChoices] = useState(() => new Map<string, ConflictChoice | 'skip'>(ok.map((c) => [c.key, !c.duplicate ? 'copy' : p.type === 'package' && c.duplicate.newer && !c.duplicate.existing.edited ? 'update' : 'keep'])))
   const [opts, setOpts] = useState({ shopping: false, settings: false })
   const [busy, setBusy] = useState(false)
   const set = (k: string, v: ConflictChoice | 'skip') => setChoices((m) => new Map(m).set(k, v))
-  const n = [...choices.values()].filter((v) => v !== 'skip' && v !== 'keep').length
+  const picked = [...choices.values()]
+  const replaced = picked.filter((v) => v === 'update' || v === 'updateOriginal').length
+  const added = picked.filter((v) => v === 'copy').length
+  const n = replaced + added
   const images = ok.reduce((s, c) => s + c.images.size, 0)
   const conflicts = ok.filter((c) => c.duplicate)
   const backup = p.type === 'backup'
@@ -140,7 +144,7 @@ function PackageView({ p, onDone }: { p: PackagePreview; onDone: (r: ImportResul
               onDone(r)
             })
             setBusy(false)
-          }}>{busy ? 'Importerar…' : backup ? 'Återställ från kopian' : `Importera ${n} recept`}</button>
+          }}>{busy ? 'Importerar…' : backup ? 'Återställ från kopian' : [added > 0 || !n ? `Importera ${added} recept` : '', replaced > 0 ? `${added ? 'ersätt' : 'Ersätt'} ${replaced} recept` : ''].filter(Boolean).join(' och ')}</button>
         </div>
       )}
     </section>
@@ -157,7 +161,7 @@ function CandidateView({ c, backup, choice, onChoice }: { c: Candidate; backup: 
         ? [['keep', 'Behåll mitt'], ['update', 'Ersätt med kopians version, med dess anteckningar och bilder'], ['copy', 'Importera som kopia']]
         : d.existing.edited
           ? [['keep', 'Behåll befintligt'], ['updateOriginal', 'Uppdatera bara originalet, behåll mina ändringar'], ['update', 'Uppdatera och ersätt mina ändringar i receptet'], ['copy', 'Importera som kopia']]
-          : [['keep', 'Behåll befintligt'], ['update', 'Uppdatera'], ['copy', 'Importera som kopia']]
+          : [['update', d.newer ? 'Ersätt med den nya versionen' : 'Ersätt med filens version'], ['keep', 'Behåll befintligt'], ['copy', 'Importera som kopia']]
   const r = c.recipe!
   return (
     <li className="panel stack tight">
@@ -167,7 +171,7 @@ function CandidateView({ c, backup, choice, onChoice }: { c: Candidate; backup: 
       <p className="small muted">{r.ingredientGroups.reduce((s, g) => s + g.ingredients.length, 0)} ingredienser, {r.steps.length} steg, {c.images.size} bilder</p>
       {d && (
         <fieldset>
-          <legend className="small"><strong>{WHY[d.kind]}{d.kind !== 'id' && `: ${d.existing.recipe.titleSv}`}.</strong>{d.kind === 'id' && !backup && ' Anteckningar, egna bilder, favorit och samlingar behålls vid uppdatering.'}</legend>
+          <legend className="small"><strong>{d.newer ? 'Ny version av ett recept du har' : WHY[d.kind]}{(d.kind !== 'id' || d.existing.recipe.titleSv !== c.title) && `: ${d.existing.recipe.titleSv}`}.</strong>{d.newer && d.existing.edited && ' Du har ändrat receptet själv. Välj vad som ska gälla.'}{d.kind === 'id' && !backup && ' Anteckningar, egna bilder, favorit och samlingar behålls vid uppdatering.'}</legend>
           {options.map(([v, label]) => <label key={v} className="check"><input type="radio" name={c.key} checked={choice === v} onChange={() => onChoice(v)} /><span>{label}</span></label>)}
         </fieldset>
       )}

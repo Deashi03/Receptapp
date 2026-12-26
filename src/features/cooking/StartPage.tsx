@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { run, useRecipe, useSettings } from '../../app/hooks'
 import { unlockSound, useSession } from '../../app/SessionContext'
 import { ask, Field, ServingsPicker, useNow } from '../../components/ui'
@@ -60,7 +60,6 @@ function Start({ rec, settings }: { rec: LibraryRecipe; settings: Settings }) {
   return (
     <div className="page narrow">
       <header className="stack tight">
-        <p><Link to={`/recept/${r.id}`}>Till receptet</Link></p>
         <h1 className="wrap">Laga {r.titleSv.charAt(0).toLowerCase() + r.titleSv.slice(1)}</h1>
       </header>
       <ServingsPicker value={servings} base={r.servings.base} onChange={setServings} />

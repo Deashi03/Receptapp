@@ -19,7 +19,7 @@ Schemat avgör vilka fält som finns. Saknar du schemat räcker den här filen f
 
 ## 1. Grundregler
 
-1. **Hitta aldrig på.** Saknas en uppgift: skriv `null` eller utelämna fältet, och nämn det i `quality.missing`. Skriv aldrig `0` för okänt.
+1. **Hitta aldrig på i tysthet.** Saknas en uppgift: skriv `null` eller utelämna fältet, och nämn det i `quality.missing`. Skriv aldrig `0` för okänt. **Undantag: mängder.** Saknar källan mängder ska du uppskatta dem enligt avsnitt 5, så att receptet går att laga, handla och prissätta.
 2. **Återge källan troget.** Lägg inte till ingredienser, steg, temperaturer eller tips. Ändra inte metoden.
 3. **Rätta inte i tysthet.** Misstänker du ett läsfel eller tryckfel ("5 dl salt"), återge det du ser och skriv misstanken i `quality.needsReview`.
 4. **Skilj på källa och härledning.** Matlagningsplan, taggar, arbetstider, svårighetsgrad, pris och näring är dina kompletteringar. Räkna upp vad du har uppskattat i `quality.aiEstimated`.
@@ -67,7 +67,7 @@ receptpaket.zip
 
 **ID:n** får innehålla `A–Z a–z 0–9 . _ -`, börja med bokstav eller siffra och vara högst 100 tecken. Inga å, ä, ö eller mellanslag. Recept-ID ska vara unikt i världen: ett kort namn plus några slumptecken, eller ett UUID. Ingrediens-, steg-, moment- och bild-ID ska vara unika inom receptet.
 
-**Uppdaterar du ett recept** som användaren exporterat från appen: behåll alla befintliga ID:n. Annars tappar appen kopplingen.
+**Uppdaterar du ett recept** som användaren exporterat från appen: behåll alla befintliga ID:n och sätt ett senare `updatedAt`. Då förstår appen att filen ersätter det gamla receptet. Detsamma gäller när du gör om ett paket som du själv skapat.
 
 ## 4. Receptets fält
 
@@ -76,6 +76,7 @@ Obligatoriskt: `id`, `schemaVersion` (`"1.0"`), `titleSv`, `servings.base`, `ing
 | Fält | Så fyller du i |
 | --- | --- |
 | `source` | `type`: `book`, `web`, `pdf`, `photo`, `handwritten`, `ai`, `own`, `other`. Ange `name`, `author`, `url`, `page` när de är kända. `processedAt` är dagens datum. |
+| `titleSv` | Namnet i källan, på svenska eller som etablerat rättnamn. Saknas ett namn: ett kort namn som är lätt att komma ihåg, högst fem ord. Räkna inte upp ingredienser och tillbehör. "Sticky honey garlic beef" är bättre än "Klibbig honungs- och vitlöksfärs med ris". |
 | `description` | En eller två sakliga meningar. Bara om källan ger stöd för dem. |
 | `servings` | `base` är källans portionsantal. Anger källan något annat ("1 limpa"), skriv det i `yieldText`, sätt en rimlig `base` och flagga den. |
 | `time.originalText` | Källans tidsuppgift ordagrant på svenska. `null` om den saknas. |
@@ -110,11 +111,22 @@ Sätt inte `isExample`. Det är bara till för appens egna exempelrecept.
 - **Volym till vikt** räknas bara om när du vet densiteten. Lägg den i så fall i `density` (g per ml). 1 ml är inte 1 g. Annars behåller du volymen.
 - **Burkar, knippen, paket:** räkna om till g eller ml om källan anger storleken. Annars `st` och en `note`.
 - **Intervall:** "2–3 msk" blir `amount: 2, amountMax: 3`.
-- **`specification`** skiljer olika varor åt: `färsk`, `torkad`, `fryst`. Appen slår aldrig ihop olika specifikationer i inköpslistan. Skriv den bara när den betyder något.
+- **`specification`** är skärning (`finhackad`), kvalitet (`av hög kvalitet`) eller sort (`torkad`, `fryst`, `rökt`). Inköpslistan slår ihop samma råvara oavsett skärning och kvalitet, men håller torkat, fryst, rökt, inlagt och konserverat isär.
 - **`department`:** `frukt-gront`, `mejeri`, `kott-fisk`, `torrvaror`, `frys`, `ovrigt`.
 - **`essential: false`** för småvaror som olja, salt och vatten. **`optional: true`** när källan säger att varan är valfri.
 - **`ingredientGroups`** följer källans indelning: marinad, sås, till servering. Finns ingen indelning: en grupp utan namn.
 - Samma vara i två grupper blir två ingredienser med olika ID.
+- **`name` är bara råvarans namn.** Aldrig märke, förpackning eller butik: "Guanciale", inte "Zeta guanciale 120 g". Märket hör hemma i `price.productName`. Kvalitet som spelar roll ("av hög kvalitet") läggs i `specification`, och `normalizedName` är det vanliga namnet. Då känner inköpslistan igen varan i andra recept.
+
+**När källan saknar mängder**, till exempel en video utan recepttext eller en ren ingredienslista:
+
+1. Räkna och bedöm det som syns: antal ägg, storleken på en bit, hur mycket som ryms i skålen.
+2. Jämför med minst två etablerade recept på samma rätt och välj det som är vanligt för portionsantalet.
+3. Fyll i `amount` och `unit` för **alla** varor utom det som verkligen är "efter smak".
+4. Ingår en delmängd som videon hoppar över, till exempel en färdig pastadeg, tar du med dess ingredienser och ett kort steg.
+5. Skriv i `quality.aiEstimated` vilka mängder som är uppskattade och vad du utgick från. Skilj dem från det som du räknade i bild.
+
+Källans egna mängder ändras aldrig.
 
 **Så ändras mängden med portionerna** (`scaling.type`):
 
@@ -229,7 +241,9 @@ Priser hämtas från **ICA.se** när du faktiskt kommer åt sidan och användnin
 - Vet du inte butiken: `store: null`. Appen skriver då att butiken inte är angiven.
 - Erbjudanden: `offerText` och `offerValidUntil`. Lägg alltid med ordinarie pris som eget alternativ.
 - Enheten måste gå att jämföra med receptets. Är receptet i `dl` och paketet i `g` behövs `density`. Är receptet i `st` och paketet i `g` behövs `gramsPerPiece`.
-- **Kommer du inte åt priset: `price: null`.** Appen visar "Uppgift saknas". Det är rätt resultat.
+- Hittar du inte priset i referensbutiken: leta hos en annan svensk butik eller prisjämförare och sätt `estimate`.
+- **Kommer du inte åt något pris: `price: null`.** Appen visar då en delsumma eller "Uppgift saknas".
+- Kontrollera summan för rätten. Är den lägre än priset på dess dyraste råvara är något fel, oftast en mängd som saknas.
 - `priceScenarios` används bara när du har ett underlag för hela satsens kostnad men inte för varje råvara. Skriv underlaget i `basis`.
 
 ## 9. Näring
@@ -265,6 +279,8 @@ Använd i första hand Livsmedelsverkets livsmedelsdatabas, i andra hand produkt
 - `stepIds`: de steg bilden visar, enligt motiv och bildtext. Är du osäker: `placement: "needsReview"`.
 - `altSv`: kort beskrivning av det som syns.
 - `path` måste stämma exakt med filen i ZIP-paketet. En bild som saknas stoppar hela receptet.
+- Är källan en video: ta en stillbild på den färdiga rätten som `cover` och gärna en per steg.
+- Visar materialet ingen bild på rätten, till exempel skärmdumpar med bara text: be användaren om en skärmdump av bilden eller videon.
 - Kan du inte klippa ut bilder: lämna `images` tom, skriv det i `quality.missing` och berätta att användaren kan lägga till bilden i appen under Bilder.
 
 ### Tolka användarens egna foton
@@ -326,6 +342,8 @@ Ta bara med det som ska ändras. `plan` ersätter hela planen och ska vara kompl
 - [ ] Varje ingrediens i listan används i något steg, eller är nämnd i `quality.needsReview`.
 - [ ] Mängder, temperaturer och tider är jämförda med källan en gång till.
 - [ ] Inget pris eller näringsvärde kommer ur minnet.
+- [ ] Alla ingredienser har en mängd, eller är "efter smak". Uppskattade mängder står i `quality.aiEstimated`.
+- [ ] Inget märke i ingrediensernas `name`.
 - [ ] Allt osäkert står i `quality`.
 
 Kan du köra kod: validera med en JSON Schema-validator (draft 2020-12) och kontrollera referenserna med ett litet skript. Kan du inte det: gå igenom listan för hand och säg att paketet inte är maskinvaliderat. Appen kontrollerar allt igen vid importen och visar fel på svenska.

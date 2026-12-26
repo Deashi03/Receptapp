@@ -46,6 +46,10 @@ export interface Settings {
   vibrate: boolean
   sort: 'title' | 'added' | 'time' | 'price' | 'protein'
   lastBackupAt: string | null
+  /** Återkommande varor som visas i "Har du det här?" före varje handling. */
+  shoppingReminders: string[]
+  /** true medan inköpslistan används som checklista i butiken. */
+  shoppingActive: boolean
 }
 export const DEFAULT_SETTINGS: Settings = {
   id: 'settings',
@@ -56,6 +60,8 @@ export const DEFAULT_SETTINGS: Settings = {
   vibrate: true,
   sort: 'title',
   lastBackupAt: null,
+  shoppingReminders: ['Toalettpapper', 'Hushållspapper', 'Diskmedel', 'Tvättmedel', 'Tandkräm', 'Soppåsar', 'Mjölk', 'Bröd', 'Kaffe'],
+  shoppingActive: false,
 }
 
 export class ReceptDb extends Dexie {

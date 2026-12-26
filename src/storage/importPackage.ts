@@ -5,7 +5,7 @@ import { checkVersion, swedishIssues, validateRecipe } from '../domain/recipe/va
 import { newId } from '../domain/planning/timers'
 import { normalize } from '../domain/search/normalize'
 import type { ShoppingEntry } from '../domain/shopping/shopping'
-import { db, storageMessage, UserError, type Collection, type LibraryRecipe, type Settings, type StoredImage } from './db'
+import { db, DEFAULT_SETTINGS, storageMessage, UserError, type Collection, type LibraryRecipe, type Settings, type StoredImage } from './db'
 import { processImported, sniffImage, type ImageMime } from './imageProcessing'
 import { collectImages, putRecipe } from './library'
 import { parseJson, readZip } from './zip'
@@ -15,6 +15,8 @@ export type ConflictChoice = 'keep' | 'copy' | 'update' | 'updateOriginal'
 export interface Duplicate {
   kind: 'id' | 'content' | 'source' | 'title'
   existing: LibraryRecipe
+  /** Filen innehåller en senare version av samma recept och är tänkt att ersätta det. */
+  newer: boolean
 }
 export interface Candidate {
   key: string
@@ -79,6 +81,7 @@ const librarySchema = z.object({
       sound: z.boolean(),
       vibrate: z.boolean(),
       sort: z.enum(['title', 'added', 'time', 'price', 'protein']),
+      shoppingReminders: z.array(str(200)).max(200),
     })
     .partial()
     .nullable()
@@ -86,7 +89,7 @@ const librarySchema = z.object({
 })
 const backupManifest = z.object({ format: z.literal('receptapp-backup'), schemaVersion: z.string(), createdAt: str(40), recipes: z.array(str(120)).max(20000) })
 
-function findDuplicate(r: Recipe, lib: LibraryRecipe[]): Duplicate | null {
+function findDuplicate(r: Recipe, lib: LibraryRecipe[]): Omit<Duplicate, 'newer'> | null {
   const byId = lib.find((x) => x.id === r.id)
   if (byId) return { kind: 'id', existing: byId }
   const print = fingerprint(r)
@@ -99,7 +102,7 @@ function findDuplicate(r: Recipe, lib: LibraryRecipe[]): Duplicate | null {
   return byTitle ? { kind: 'title', existing: byTitle } : null
 }
 
-function buildCandidate(key: string, raw: unknown, files: Map<string, Uint8Array> | null, lib: LibraryRecipe[]): Candidate {
+function buildCandidate(key: string, raw: unknown, files: Map<string, Uint8Array> | null, lib: LibraryRecipe[], importedAt?: Map<string, string | null>): Candidate {
   const v = validateRecipe(raw)
   const guess = (raw as { titleSv?: unknown } | null)?.titleSv
   const c: Candidate = {
@@ -121,7 +124,12 @@ function buildCandidate(key: string, raw: unknown, files: Map<string, Uint8Array
     else c.images.set(img.id, { bytes, mime })
   }
   if (c.errors.length) c.recipe = null
-  else c.duplicate = findDuplicate(v.value!, lib)
+  else {
+    const d = findDuplicate(v.value!, lib)
+    // Jämför med det som importerades sist. Egna ändringar flyttar bibliotekets datum men gör inte filen äldre.
+    const last = d && (importedAt?.get(d.existing.id) ?? d.existing.recipe.updatedAt)
+    c.duplicate = d && { ...d, newer: d.kind === 'id' && !!v.value!.updatedAt && Date.parse(v.value!.updatedAt) > (last ? Date.parse(last) : 0) }
+  }
   return c
 }
 
@@ -129,6 +137,7 @@ function buildCandidate(key: string, raw: unknown, files: Map<string, Uint8Array
 export async function previewImport(file: Blob): Promise<ImportPreview> {
   const bytes = new Uint8Array(await file.arrayBuffer())
   const lib = await db.recipes.toArray()
+  const importedAt = new Map((await db.originals.toArray()).map((o) => [o.id, o.recipe.updatedAt] as const))
   const isZip = bytes[0] === 0x50 && bytes[1] === 0x4b
   if (!isZip) {
     const raw = parseJson(bytes, 'Filen')
@@ -141,7 +150,7 @@ export async function previewImport(file: Blob): Promise<ImportPreview> {
       return { type: 'data-update', update: p.data }
     }
     if (format === 'receptapp-image-annotations') return { type: 'image-annotations', annotations: parseAnnotations(raw) }
-    return { type: 'package', candidates: [buildCandidate('recept', raw, null, lib)], warnings: [], extras: null }
+    return { type: 'package', candidates: [buildCandidate('recept', raw, null, lib, importedAt)], warnings: [], extras: null }
   }
   const { files, ignored } = await readZip(bytes)
   const manifestBytes = files.get('manifest.json')
@@ -160,7 +169,7 @@ export async function previewImport(file: Blob): Promise<ImportPreview> {
     const data = files.get(path)
     if (!data) return failed(path, `Receptfilen ${path} saknas i paketet.`)
     try {
-      const c = buildCandidate(path, parseJson(data, path), files, lib)
+      const c = buildCandidate(path, parseJson(data, path), files, lib, importedAt)
       if (c.recipe && seen.has(c.recipe.id)) return failed(path, 'Samma recept-ID finns redan i paketet.', c.title)
       if (c.recipe) seen.add(c.recipe.id)
       return c
@@ -302,7 +311,7 @@ export async function restoreExtras(p: PackagePreview, ids: Map<string, string>,
     }
     if (opts.settings && x.settings) {
       const cur = await db.settings.get('settings')
-      await db.settings.put({ servings: 0, tempo: 'normal', staples: [], sound: true, vibrate: true, sort: 'title', lastBackupAt: null, ...cur, ...x.settings, id: 'settings' })
+      await db.settings.put({ ...DEFAULT_SETTINGS, ...cur, ...x.settings, id: 'settings' })
     }
   })
 }

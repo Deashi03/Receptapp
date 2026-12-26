@@ -59,7 +59,6 @@ export function CollectionPage() {
   return (
     <div className="page">
       <header className="stack tight">
-        <p><Link to="/samlingar">Samlingar</Link></p>
         <h1 className="wrap">{fav ? 'Favoriter' : c!.name}</h1>
       </header>
       {c && (

@@ -65,7 +65,7 @@ export async function exportBackup(): Promise<ExportFile> {
     files.set(`originals/${rec.id}.json`, json(withPaths(origById.get(rec.id) ?? rec.recipe, stored)))
   }
   const createdAt = new Date().toISOString()
-  const { id: _id, lastBackupAt: _last, ...prefs } = settings
+  const { id: _id, lastBackupAt: _last, shoppingActive: _active, ...prefs } = settings
   files.set(
     'library.json',
     json({

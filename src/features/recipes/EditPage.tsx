@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useBlocker, useNavigate, useParams } from 'react-router'
+import { useBlocker, useParams } from 'react-router'
+import { useGoBack } from '../../app/back'
 import { useRecipe } from '../../app/hooks'
 import { ask, Field, NumberInput, toast } from '../../components/ui'
 import { DEPARTMENT, DIFFICULTY, NUTRIENT } from '../../domain/recipe/labels'
@@ -54,7 +55,7 @@ function MoveButtons({ index, count, onMove, onRemove, name }: { index: number; 
 }
 
 function Editor({ rec }: { rec: LibraryRecipe }) {
-  const nav = useNavigate()
+  const back = useGoBack()
   // Stegtexten redigeras med {Ingrediensnamn}. Kopplingen till ID görs mot namnen när texten skrevs.
   const start = useMemo(() => {
     const names = editorNames(allIngredients(rec.recipe))
@@ -140,7 +141,7 @@ function Editor({ rec }: { rec: LibraryRecipe }) {
       saved.current = true
       const stale = [...new Set([...fx.priceStale, ...fx.nutritionStale])]
       toast(stale.length ? `Sparat. Pris eller näring för ${stale.join(', ')} behöver uppdateras.` : fx.planNeedsReview ? 'Sparat. Matlagningsplanen behöver kontrolleras.' : 'Sparat.')
-      nav(`/recept/${rec.id}`, { replace: true })
+      back(`/recept/${rec.id}/redigera`)
     } catch (e) {
       setErrors([storageMessage(e)])
       setSaving(false)
@@ -220,7 +221,7 @@ function Editor({ rec }: { rec: LibraryRecipe }) {
 
       <div className="savebar">
         <button className="btn primary" disabled={saving || !dirty}>Spara</button>
-        <button type="button" className="btn" onClick={() => nav(`/recept/${rec.id}`)}>Avbryt</button>
+        <button type="button" className="btn" onClick={() => back(`/recept/${rec.id}/redigera`)}>Avbryt</button>
       </div>
     </form>
   )

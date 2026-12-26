@@ -1,7 +1,7 @@
 import { fingerprint, reconcileEdit, restoreOriginal, type EditEffects } from '../domain/recipe/edit'
 import type { Recipe, RecipeImage } from '../domain/recipe/schema'
 import { newId } from '../domain/planning/timers'
-import { entriesFromRecipe } from '../domain/shopping/shopping'
+import { type ShoppingEntry } from '../domain/shopping/shopping'
 import { db, DEFAULT_SETTINGS, UserError, type LibraryRecipe, type Settings, type StoredImage } from './db'
 import type { ProcessedImage } from './imageProcessing'
 
@@ -139,7 +139,23 @@ export async function moveCollection(id: string, dir: -1 | 1): Promise<void> {
 
 // Inköp och inställningar
 
-export const addToShopping = (recipe: Recipe, servings: number) => db.shopping.bulkAdd(entriesFromRecipe(recipe, servings, Date.now()))
+export const addToShopping = (entries: ShoppingEntry[]) => db.shopping.bulkAdd(entries)
+
+/** Handlingen är klar: listan töms och nästa lista börjar i planeringsläget. Returnerar raderna så att det går att ångra. */
+export async function finishShopping(): Promise<ShoppingEntry[]> {
+  return db.transaction('rw', db.shopping, db.settings, async () => {
+    const all = await db.shopping.toArray()
+    await db.shopping.clear()
+    await saveSettings({ shoppingActive: false })
+    return all
+  })
+}
+export async function undoFinish(entries: ShoppingEntry[]): Promise<void> {
+  await db.transaction('rw', db.shopping, db.settings, async () => {
+    await db.shopping.bulkPut(entries)
+    await saveSettings({ shoppingActive: true })
+  })
+}
 
 export async function getSettings(): Promise<Settings> {
   return { ...DEFAULT_SETTINGS, ...(await db.settings.get('settings')) }

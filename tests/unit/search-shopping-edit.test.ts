@@ -4,7 +4,7 @@ import { applyDataUpdate, reconcileEdit, restoreOriginal } from '../../src/domai
 import { dataUpdateSchema, imageAnnotationsSchema, type Recipe } from '../../src/domain/recipe/schema'
 import { validateRecipe } from '../../src/domain/recipe/validate'
 import { compareRecipes, indexRecipe, matches, NO_FILTERS, pantrySearch, type Filters } from '../../src/domain/search/search'
-import { adjustLine, buildLines, entriesFromRecipe, manualEntry } from '../../src/domain/shopping/shopping'
+import { adjustLine, buildLines, entriesFromRecipe, manualEntry, mergeKey } from '../../src/domain/shopping/shopping'
 import { calculatePrice } from '../../src/domain/pricing/pricing'
 import { chicken, find, porridge, recipeWith, soup } from '../helpers'
 
@@ -50,10 +50,56 @@ describe('inköp', () => {
     expect(lines[0].entries).toHaveLength(3)
     expect(buildLines(three().filter((e) => e.recipeId !== 'b'))[0].amount).toBe(250)
   })
-  it('blandar inte färsk och torkad eller oförenliga mått', () => {
+  it('blandar inte färsk och torkad, och visar oförenliga mått på samma rad', () => {
     const e = [...entriesFromRecipe(onion('a', 100, 'färsk'), 4, 1), ...entriesFromRecipe(onion('b', 10, 'torkad'), 4, 1)]
     expect(buildLines(e)).toHaveLength(2)
-    expect(buildLines([manualEntry('Mjölk', 1, 'l', 'mejeri', 1), manualEntry('Mjölk', 200, 'g', 'mejeri', 1)])).toHaveLength(2)
+    const milk = buildLines([manualEntry('Mjölk', 1, 'l', 'mejeri', 1), manualEntry('Mjölk', 200, 'g', 'mejeri', 1)])
+    expect(milk).toHaveLength(1)
+    expect(milk[0].text).toBe('1 l + 200 g')
+    const { put, remove } = adjustLine(milk[0], 2, 'l', 2)
+    expect(buildLines(put.filter((e) => !remove.includes(e.id)))[0].text).toBe('2 l')
+  })
+  it('känner igen samma råvara oavsett kvalitet, tillagning, böjning och märke', () => {
+    const same = [
+      ['Olivolja', null, 'Fin olivolja', null],
+      ['Olivolja', null, 'Olivolja av hög kvalitet', null],
+      ['Pecorino', 'finriven', 'Pecorino Romano', 'av hög kvalitet'],
+      ['Vitlök', 'riven', 'Vitlöksklyftor', 'finhackade'],
+      ['Gul lök', null, 'Stora gula lökar', 'skivade'],
+      ['Morot', null, 'Morötter', 'skalade och tärnade'],
+      ['Soja', null, 'Kikkoman sojasås', null],
+      ['Svartpeppar', null, 'Nymalen svartpeppar', null],
+      ['Ägg', null, 'Äggulor', null],
+    ] as const
+    for (const [a, sa, b, sb] of same) expect(mergeKey(b, sb), `${a} / ${b}`).toBe(mergeKey(a, sa))
+    const apart = [
+      ['Koriander', 'färsk', 'Koriander', 'torkad'],
+      ['Ingefära', 'riven', 'Ingefära', 'malen'],
+      ['Ärtor', null, 'Ärtor', 'frysta'],
+      ['Lax', null, 'Rökt lax', null],
+      ['Lök', null, 'Rostad lök', null],
+      ['Tomater', null, 'Krossade tomater', null],
+      ['Mjölk', null, 'Kokosmjölk', null],
+      ['Vispgrädde', null, 'Matlagningsgrädde', null],
+      ['Basmatiris', null, 'Jasminris', null],
+      ['Vitlök', null, 'Vitlökspulver', null],
+      ['Pasta', null, 'Pasta', 'färsk'],
+    ] as const
+    for (const [a, sa, b, sb] of apart) expect(mergeKey(b, sb), `${a} / ${b}`).not.toBe(mergeKey(a, sa))
+  })
+  it('lägger ihop samma råvara från flera recept, med enkelt namn och utan märke', () => {
+    const a = recipeWith([{ id: 'v', name: 'Vitlök', specification: 'riven', amount: 1, unit: 'msk' }, { id: 'o', name: 'Fin olivolja', amount: 2, unit: 'msk' }], { id: 'a' })
+    const b = recipeWith([{ id: 'v', name: 'Vitlöksklyfta', namePlural: 'Vitlöksklyftor', amount: 3, unit: 'st' }, { id: 'o', name: 'Zeta olivolja', amount: 1, unit: 'msk' }, { id: 's', name: 'Salt', scaling: { type: 'toTaste' } }], { id: 'b' })
+    const lines = buildLines([a, b].flatMap((r) => entriesFromRecipe(r, r.servings.base, 1)))
+    expect(lines.map((l) => [l.name, l.text]).sort()).toEqual([['Olivolja', '3 msk'], ['Salt', ''], ['Vitlök', '30 g']])
+  })
+  it('räknar äggulor som hela ägg', () => {
+    const r = recipeWith([{ id: 'g', name: 'Äggula', namePlural: 'Äggulor', amount: 8, unit: 'st', gramsPerPiece: 20 }, { id: 'e', name: 'Ägg', amount: 4, unit: 'st' }])
+    expect(buildLines(entriesFromRecipe(r, r.servings.base, 1))).toMatchObject([{ name: 'Ägg', text: '12 st' }])
+  })
+  it('slår ihop rader som sparades av 0.1.0', () => {
+    const old = (key: string, amount: number) => ({ ...manualEntry('Vitlök', amount, 'g', 'frukt-gront', 1), key })
+    expect(buildLines([old('vitlök|riven', 10), old('vitlök|finhackad', 5)])).toMatchObject([{ text: '15 g' }])
   })
   it('ändrar total mängd utan att röra receptens rader', () => {
     const entries = three()

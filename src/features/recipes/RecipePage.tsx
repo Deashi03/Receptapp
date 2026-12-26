@@ -19,7 +19,8 @@ import { formatMinutes } from '../../domain/recipe/time'
 import { recipeTime } from '../../domain/search/search'
 import { db, type LibraryRecipe, type Settings } from '../../storage/db'
 import { exportRecipes } from '../../storage/exportPackage'
-import { addToShopping, confirmPlan, createCollection, deleteRecipes, restore, toggleInCollection } from '../../storage/library'
+import { confirmPlan, createCollection, deleteRecipes, restore, toggleInCollection } from '../../storage/library'
+import { AddToShopping } from '../shopping/AddToShopping'
 import { FavoriteButton } from '../library/RecipeCard'
 import { NutritionSection, PriceSection } from './Facts'
 
@@ -84,7 +85,7 @@ function Detail({ rec, settings }: { rec: LibraryRecipe; settings: Settings }) {
   const [servings, setServingsState] = useState(servingsMemory.get(r.id) ?? (settings.servings || r.servings.base))
   const setServings = (n: number) => { servingsMemory.set(r.id, n); setServingsState(n) }
   const [checked, setChecked] = useState<string[]>([])
-  const [dialog, setDialog] = useState<'collections' | 'original' | null>(null)
+  const [dialog, setDialog] = useState<'collections' | 'original' | 'shopping' | null>(null)
   const time = useMemo(() => recipeTime(r, servings, settings.tempo), [r, servings, settings.tempo])
   const price = useMemo(() => calculatePrice(r, servings), [r, servings])
   const nutrition = useMemo(() => calculateNutrition(r, servings), [r, servings])
@@ -99,7 +100,9 @@ function Detail({ rec, settings }: { rec: LibraryRecipe; settings: Settings }) {
   return (
     <article className="page">
       <header className={`hero ${cover ? 'with-pic' : ''}`}>
-        {cover && <RecipeImage recipeId={r.id} image={cover} />}
+        {cover ? <RecipeImage recipeId={r.id} image={cover} /> : (
+          <Link className="add-pic" to={`/recept/${r.id}/bilder`}><ImagePlus size={24} aria-hidden />Lägg till en bild</Link>
+        )}
         <div className="stack">
           <div>
             <h1 className="wrap">{r.titleSv}</h1>
@@ -124,7 +127,7 @@ function Detail({ rec, settings }: { rec: LibraryRecipe; settings: Settings }) {
 
       {r.plan?.needsReview && (
         <div className="note warn stack tight">
-          <p>Receptet har ändrats sedan matlagningsplanen gjordes. Tills planen är kontrollerad lagas det steg för steg.</p>
+          <p>{rec.edited ? 'Receptet har ändrats sedan matlagningsplanen gjordes.' : 'Matlagningsplanen är osäker och behöver kontrolleras.'} Tills planen är kontrollerad lagas det steg för steg.</p>
           <div className="row">
             <button className="btn" onClick={() => run(() => confirmPlan(r.id), 'Den smarta planen används igen.')} disabled={validatePlan(r).errors.length > 0}>Planen stämmer fortfarande</button>
           </div>
@@ -134,12 +137,13 @@ function Detail({ rec, settings }: { rec: LibraryRecipe; settings: Settings }) {
       <div className="recipe-body">
         <div className="stack" style={{ alignContent: 'start', gap: 22 }}>
           <ServingsPicker value={servings} base={r.servings.base} onChange={setServings} />
-          {r.servings.yieldText && <p className="small muted">Originalet: {r.servings.base} portioner, {r.servings.yieldText}.</p>}
+          {r.servings.yieldText && <p className="small muted">Originalet: {r.servings.base} portioner, {r.servings.yieldText.replace(/[.\s]+$/, '')}.</p>}
           <dl className="facts">
             <div>
               <dt>Ingredienskostnad{price.status === 'partial' && ', minst'}</dt>
               <dd className="num">{price.ingredientCost === null ? 'Uppgift saknas' : kr(price.ingredientCost)}</dd>
               {price.perServing !== null && <span className="small muted num">{price.status === 'partial' ? 'minst ' : ''}{kr(price.perServing)} per portion</span>}
+              {price.purchaseCost !== null && <span className="small muted num">{kr(price.purchaseCost)} om du köper hela förpackningar</span>}
             </div>
             <div>
               <dt>Per portion</dt>
@@ -153,7 +157,7 @@ function Detail({ rec, settings }: { rec: LibraryRecipe; settings: Settings }) {
             <IngredientList recipe={r} servings={servings} checked={checked} onToggle={(x) => setChecked((l) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]))} />
           </section>
           <div className="row">
-            <button className="btn" onClick={() => run(() => addToShopping(r, servings), `Ingredienserna för ${servings} portioner ligger i inköpslistan.`)}><ShoppingBasket size={20} aria-hidden />Lägg i inköp</button>
+            <button className="btn" onClick={() => setDialog('shopping')}><ShoppingBasket size={20} aria-hidden />Lägg till i inköpslista</button>
             <button className="btn" onClick={() => setDialog('collections')}><FolderPlus size={20} aria-hidden />Samling</button>
             <Link className="btn" to={`/recept/${r.id}/redigera`}><Pencil size={20} aria-hidden />Redigera</Link>
             <Link className="btn" to={`/recept/${r.id}/bilder`}><ImagePlus size={20} aria-hidden />Bilder</Link>
@@ -227,6 +231,7 @@ function Detail({ rec, settings }: { rec: LibraryRecipe; settings: Settings }) {
           </div>
         </div>
       </div>
+      {dialog === 'shopping' && <AddToShopping recipe={r} servings={servings} onClose={() => setDialog(null)} />}
       {dialog === 'collections' && <CollectionDialog recipeId={r.id} onClose={() => setDialog(null)} />}
       {dialog === 'original' && <OriginalDialog rec={rec} onClose={() => setDialog(null)} />}
     </article>

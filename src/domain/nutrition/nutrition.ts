@@ -1,5 +1,6 @@
 import { calculableAmount, scaleIngredient } from '../ingredients/scaling'
 import { convert } from '../ingredients/units'
+import { isWater } from '../shopping/identity'
 import { allIngredients, NUTRIENTS, type Nutrient, type Recipe } from '../recipe/schema'
 
 export interface NutrientResult {
@@ -30,17 +31,22 @@ export function calculateNutrition(recipe: Recipe, servings: number): NutritionR
   let isExample = false
 
   for (const ing of allIngredients(recipe)) {
+    if (isWater(ing.normalizedName ?? ing.name)) continue
     if (ing.optional) {
       excluded.push(ing.name)
       continue
     }
     const nut = ing.nutrition
     const scaled = scaleIngredient(ing, servings, recipe.servings.base)
-    const unquantified = scaled.amount === null || ing.scaling.type === 'toTaste'
-    if (unquantified) {
+    if (ing.scaling.type === 'toTaste') {
       // En okänd mängd gör bara de ämnen ofullständiga som råvaran faktiskt bidrar med.
       excluded.push(ing.name)
       if (nut && !nut.stale) for (const n of NUTRIENTS) if ((nut.values[n] ?? 0) > 0) sums[n].missing.push(ing.name)
+      continue
+    }
+    if (scaled.amount === null) {
+      // Receptet behöver varan men säger inte hur mycket. Då är inget av värdena fullständigt.
+      for (const n of NUTRIENTS) sums[n].missing.push(ing.name)
       continue
     }
     if (nut?.stale) hasStale = true

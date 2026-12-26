@@ -11,7 +11,8 @@ const REASON: Record<PriceLine['status'], string> = {
   missing: 'Prisuppgift saknas',
   stale: 'Behöver uppdateras',
   incompatible: 'Går inte att räkna om till förpackningens enhet',
-  excluded: 'Ingår inte (valfritt eller utan exakt mängd)',
+  unquantified: 'Mängden saknas i receptet',
+  excluded: 'Ingår inte (valfritt eller efter smak)',
 }
 const STATE: Record<PriceResult['status'], string> = { complete: '', partial: 'Delsumma', estimate: 'Importerat', missing: 'Uppgift saknas' }
 
@@ -40,7 +41,7 @@ export function PriceSection({ recipe, servings, price }: { recipe: Recipe; serv
         </table>
         <p className="small muted">Ingredienser är värdet av det som används. Inköp är hela förpackningar om inget finns hemma. Allt är uppskattningar{price.isExample ? ', här med påhittade exempelpriser' : ''}.</p>
         {price.estimateBasis && <p className="small">Importerad uppskattning: {price.estimateBasis}</p>}
-        {price.missing.length > 0 && <p className="small">Delvis beräknat. Beloppen är delsummor, det verkliga priset är högre. Saknas: {price.missing.join(', ')}.</p>}
+        {price.missing.length > 0 && <p className="small">{price.status === 'missing' ? 'För lite underlag för att räkna ut ett pris.' : 'Delvis beräknat. Beloppen är delsummor, det verkliga priset är högre.'} Pris eller mängd saknas för: {price.missing.join(', ')}.</p>}
         {price.status !== 'missing' && <p className="small">Butik: {price.stores.join(', ')}. {price.oldestDate ? `Äldsta prisdatum: ${price.oldestDate.slice(0, 10)}.` : 'Prisdatum saknas.'}</p>}
         <details className="panel" style={{ paddingBlock: 2 }}>
           <summary>Underlag per vara</summary>
@@ -102,7 +103,7 @@ export function NutritionSection({ recipe, nutrition }: { recipe: Recipe; nutrit
         <p className="small muted">Uppskattade värden{nutrition.isExample ? ' från påhittade exempeldata' : ''}. Tillagning, spill och valt märke påverkar.</p>
         {nutrition.estimateSource && <p className="small">Importerat från: {nutrition.estimateSource}</p>}
         {missing.length > 0 && <p className="small">Ofullständigt underlag för: {missing.join(', ')}.</p>}
-        {nutrition.excluded.length > 0 && <p className="small">Utan exakt mängd eller valfritt, räknas inte: {nutrition.excluded.join(', ')}.</p>}
+        {nutrition.excluded.length > 0 && <p className="small">Valfritt eller efter smak, räknas inte: {nutrition.excluded.join(', ')}.</p>}
         {nutrition.mixedForms && <p className="small">Underlaget blandar råa och tillagade råvaror. Summan är därför mer osäker.</p>}
         {sources.length > 0 && (
           <details className="panel" style={{ paddingBlock: 2 }}>
