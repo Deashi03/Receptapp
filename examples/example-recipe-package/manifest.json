@@ -1,0 +1,11 @@
+{
+  "format": "receptapp-package",
+  "schemaVersion": "1.0",
+  "packageId": "exempelpaket-1",
+  "createdAt": "2026-12-26T12:00:00.000Z",
+  "note": "Egenproducerade exempelrecept. Priser och näringsvärden är påhittade.",
+  "recipes": [
+    "recipes/exempel-ingefarskyckling.json",
+    "recipes/exempel-tomatsoppa.json"
+  ]
+}

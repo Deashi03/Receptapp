@@ -1,0 +1,845 @@
+{
+  "id": "exempel-ingefarskyckling",
+  "schemaVersion": "1.0",
+  "titleSv": "Ingefärskyckling med ris",
+  "originalTitle": "生姜チキンご飯",
+  "originalLanguage": "ja",
+  "alternativeTitles": [
+    "Shōga-chikin gohan"
+  ],
+  "createdAt": "2026-12-26T12:00:00.000Z",
+  "updatedAt": "2026-12-26T12:00:00.000Z",
+  "isExample": true,
+  "source": {
+    "type": "own",
+    "name": "Receptappens exempelrecept",
+    "processedAt": "2026-12-26",
+    "note": "Skrivet för appen. Fritt att använda."
+  },
+  "description": "Stekt kyckling och knapriga grönsaker i en snabb ingefärssås. Riset sköter sig självt medan du skär resten.",
+  "servings": {
+    "base": 4
+  },
+  "time": {
+    "originalText": null,
+    "activeMin": 25,
+    "totalMin": 35,
+    "estimated": true,
+    "basis": "Uppskattat från matlagningsplanen."
+  },
+  "difficulty": "easy",
+  "ingredientGroups": [
+    {
+      "id": "ris",
+      "name": "Ris",
+      "ingredients": [
+        {
+          "id": "jasminris",
+          "name": "Jasminris",
+          "normalizedName": "jasminris",
+          "aliases": [
+            "ris"
+          ],
+          "amount": 4,
+          "unit": "dl",
+          "density": 0.85,
+          "department": "torrvaror",
+          "price": {
+            "productName": "Jasminris (exempel)",
+            "options": [
+              {
+                "amount": 500,
+                "unit": "g",
+                "priceSek": 19.9
+              },
+              {
+                "amount": 1,
+                "unit": "kg",
+                "priceSek": 32.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 350,
+              "proteinG": 7,
+              "carbsG": 78,
+              "fatG": 0.6,
+              "fiberG": 1,
+              "sugarsG": 0.1,
+              "saturatedFatG": 0.2,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "vatten",
+          "name": "Vatten",
+          "normalizedName": "vatten",
+          "amount": 6,
+          "unit": "dl",
+          "scaling": {
+            "type": "custom",
+            "instruction": "följ måttet på rispaketet",
+            "table": [
+              {
+                "servings": 2,
+                "amount": 3.5
+              },
+              {
+                "servings": 4,
+                "amount": 6
+              },
+              {
+                "servings": 6,
+                "amount": 8.5
+              },
+              {
+                "servings": 8,
+                "amount": 11
+              },
+              {
+                "servings": 10,
+                "amount": 13.5
+              }
+            ]
+          },
+          "essential": false,
+          "department": "ovrigt",
+          "price": {
+            "productName": "Kranvatten (exempel)",
+            "options": [
+              {
+                "amount": 1,
+                "unit": "l",
+                "priceSek": 0
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "ml"
+            },
+            "values": {
+              "energyKcal": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0,
+              "fiberG": 0,
+              "sugarsG": 0,
+              "saturatedFatG": 0,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sas",
+      "name": "Sås",
+      "ingredients": [
+        {
+          "id": "soja",
+          "name": "Japansk soja",
+          "normalizedName": "sojasås",
+          "aliases": [
+            "soja"
+          ],
+          "amount": 4,
+          "unit": "msk",
+          "density": 1.15,
+          "department": "torrvaror",
+          "price": {
+            "productName": "Japansk soja (exempel)",
+            "options": [
+              {
+                "amount": 150,
+                "unit": "ml",
+                "priceSek": 24.9
+              },
+              {
+                "amount": 500,
+                "unit": "ml",
+                "priceSek": 59.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "ml"
+            },
+            "values": {
+              "energyKcal": 70,
+              "proteinG": 9,
+              "carbsG": 7,
+              "fatG": 0,
+              "fiberG": 0.5,
+              "sugarsG": 1,
+              "saturatedFatG": 0,
+              "saltG": 16
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "honung",
+          "name": "Flytande honung",
+          "normalizedName": "honung",
+          "amount": 1,
+          "unit": "msk",
+          "density": 1.4,
+          "department": "torrvaror",
+          "price": {
+            "productName": "Honung (exempel)",
+            "options": [
+              {
+                "amount": 350,
+                "unit": "g",
+                "priceSek": 45
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 320,
+              "proteinG": 0.4,
+              "carbsG": 80,
+              "fatG": 0,
+              "fiberG": 0,
+              "sugarsG": 80,
+              "saturatedFatG": 0,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "ingefara",
+          "name": "Ingefära",
+          "normalizedName": "ingefära",
+          "specification": "färsk, riven",
+          "amount": 20,
+          "unit": "g",
+          "department": "frukt-gront",
+          "price": {
+            "productName": "Ingefära (exempel)",
+            "options": [
+              {
+                "amount": 100,
+                "unit": "g",
+                "priceSek": 7.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 80,
+              "proteinG": 1.8,
+              "carbsG": 16,
+              "fatG": 0.8,
+              "fiberG": 2,
+              "sugarsG": 1.7,
+              "saturatedFatG": 0.2,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kyckling-gront",
+      "name": "Kyckling och grönsaker",
+      "ingredients": [
+        {
+          "id": "kyckling",
+          "name": "Kycklinglårfilé",
+          "normalizedName": "kycklinglårfilé",
+          "aliases": [
+            "kycklinglår"
+          ],
+          "amount": 600,
+          "unit": "g",
+          "department": "kott-fisk",
+          "price": {
+            "productName": "Kycklinglårfilé (exempel)",
+            "options": [
+              {
+                "amount": 700,
+                "unit": "g",
+                "priceSek": 89.9
+              },
+              {
+                "amount": 1000,
+                "unit": "g",
+                "priceSek": 109
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 160,
+              "proteinG": 18,
+              "carbsG": 0,
+              "fatG": 10,
+              "fiberG": 0,
+              "sugarsG": 0,
+              "saturatedFatG": 3,
+              "saltG": 0.2
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "morot",
+          "name": "Morot",
+          "normalizedName": "morot",
+          "aliases": [
+            "morötter"
+          ],
+          "amount": 2,
+          "unit": "st",
+          "gramsPerPiece": 80,
+          "department": "frukt-gront",
+          "price": {
+            "productName": "Morötter (exempel)",
+            "options": [
+              {
+                "amount": 1,
+                "unit": "kg",
+                "priceSek": 14.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 38,
+              "proteinG": 0.6,
+              "carbsG": 7.6,
+              "fatG": 0.2,
+              "fiberG": 2.5,
+              "sugarsG": 5,
+              "saturatedFatG": 0,
+              "saltG": 0.1
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "broccoli",
+          "name": "Broccoli",
+          "normalizedName": "broccoli",
+          "amount": 250,
+          "unit": "g",
+          "department": "frukt-gront",
+          "price": {
+            "productName": "Broccoli (exempel)",
+            "options": [
+              {
+                "amount": 250,
+                "unit": "g",
+                "priceSek": 17.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 34,
+              "proteinG": 3.5,
+              "carbsG": 3.5,
+              "fatG": 0.4,
+              "fiberG": 3,
+              "sugarsG": 1.7,
+              "saturatedFatG": 0.1,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "vitlok",
+          "name": "Vitlöksklyfta",
+          "normalizedName": "vitlök",
+          "amount": 2,
+          "unit": "st",
+          "gramsPerPiece": 4,
+          "department": "frukt-gront",
+          "price": {
+            "productName": "Vitlök (exempel)",
+            "options": [
+              {
+                "amount": 100,
+                "unit": "g",
+                "priceSek": 9.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 140,
+              "proteinG": 6,
+              "carbsG": 28,
+              "fatG": 0.2,
+              "fiberG": 2,
+              "sugarsG": 1,
+              "saturatedFatG": 0,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "olja",
+          "name": "Rapsolja",
+          "normalizedName": "rapsolja",
+          "amount": 2,
+          "unit": "msk",
+          "scaling": {
+            "type": "fixed"
+          },
+          "density": 0.92,
+          "essential": false,
+          "department": "torrvaror",
+          "price": {
+            "productName": "Rapsolja (exempel)",
+            "options": [
+              {
+                "amount": 500,
+                "unit": "ml",
+                "priceSek": 29.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 884,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 100,
+              "fiberG": 0,
+              "sugarsG": 0,
+              "saturatedFatG": 7,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "sesam",
+          "name": "Sesamfrön",
+          "normalizedName": "sesamfrö",
+          "scaling": {
+            "type": "toTaste",
+            "instruction": "efter smak"
+          },
+          "optional": true,
+          "essential": false,
+          "department": "torrvaror"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "steg-ris",
+      "title": "Koka riset",
+      "text": "Skölj {{jasminris}} i kallt vatten. Lägg i en kastrull med {{vatten}}, koka upp och sänk till låg värme. Sjud under lock i 12 minuter och låt sedan stå 5 minuter.",
+      "timers": [
+        {
+          "id": "timer-ris",
+          "label": "Riset sjuder",
+          "durationSec": 720,
+          "readyCondition": "Allt vatten är uppsuget och riset är mjukt."
+        }
+      ]
+    },
+    {
+      "id": "steg-skar",
+      "title": "Förbered",
+      "text": "Skär {{kyckling}} i bitar på 2–3 cm. Skiva {{morot}} tunt och dela {{broccoli}} i små buketter. Hacka {{vitlok}}.",
+      "tip": "Byt skärbräda efter kycklingen."
+    },
+    {
+      "id": "steg-sas",
+      "title": "Blanda såsen",
+      "text": "Rör ihop {{soja}}, {{honung}} och {{ingefara}}."
+    },
+    {
+      "id": "steg-stek",
+      "title": "Stek",
+      "text": "Hetta upp {{olja:0.5}} i en stor stekpanna. Stek kycklingen gyllene på hög värme, cirka 6 minuter, och lägg upp den. Fräs morot, broccoli och vitlök i {{olja:0.5}} i 3 minuter."
+    },
+    {
+      "id": "steg-sjud",
+      "title": "Sjud ihop",
+      "text": "Lägg tillbaka kycklingen och häll i såsen. Låt sjuda i 4 minuter tills kycklingen är genomstekt och såsen blank.",
+      "timers": [
+        {
+          "id": "timer-sjud",
+          "label": "Såsen sjuder",
+          "durationSec": 240,
+          "readyCondition": "Kycklingen är genomstekt och såsen är blank."
+        }
+      ]
+    },
+    {
+      "id": "steg-servera",
+      "title": "Servera",
+      "text": "Fluffa riset med en gaffel. Lägg kyckling och grönsaker ovanpå och strö över {{sesam}}."
+    }
+  ],
+  "plan": {
+    "basis": "Uppskattad arbetsordning. Koktiden för ris och sjudtiden för såsen kommer från receptet.",
+    "resources": [
+      {
+        "id": "platta",
+        "name": "Spisplatta",
+        "count": 2
+      },
+      {
+        "id": "kastrull",
+        "name": "Kastrull",
+        "count": 1
+      },
+      {
+        "id": "panna",
+        "name": "Stekpanna",
+        "count": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": "ris-start",
+        "name": "Starta riset",
+        "instruction": "Skölj {{jasminris}}. Lägg i kastrullen med {{vatten}}, koka upp och sänk till låg värme.",
+        "stepIds": [
+          "steg-ris"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 180,
+        "prep": "before",
+        "resources": [
+          {
+            "resourceId": "kastrull"
+          },
+          {
+            "resourceId": "platta"
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "ris-kok",
+        "name": "Riset kokar",
+        "instruction": "Låt riset sjuda under lock i 12 minuter och sedan stå 5 minuter. Lyft inte på locket.",
+        "stepIds": [
+          "steg-ris"
+        ],
+        "dependencies": [
+          "ris-start"
+        ],
+        "kind": "passive",
+        "attention": "unattended",
+        "durationSec": 1020,
+        "durationEstimated": false,
+        "originalTimeText": "12 minuter + 5 minuter",
+        "resources": [
+          {
+            "resourceId": "kastrull"
+          },
+          {
+            "resourceId": "platta"
+          }
+        ],
+        "readyCondition": "Allt vatten är uppsuget och riset är mjukt.",
+        "priority": 3
+      },
+      {
+        "id": "skar-gront",
+        "name": "Skär grönsakerna",
+        "instruction": "Skiva {{morot}} tunt och dela {{broccoli}} i små buketter. Hacka {{vitlok}}.",
+        "stepIds": [
+          "steg-skar"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 300,
+        "timeScaling": "portion",
+        "prep": "flexible"
+      },
+      {
+        "id": "skar-kyckling",
+        "name": "Skär kycklingen",
+        "instruction": "Skär {{kyckling}} i bitar på 2–3 cm.",
+        "stepIds": [
+          "steg-skar"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 300,
+        "timeScaling": "portion",
+        "prep": "flexible"
+      },
+      {
+        "id": "blanda-sas",
+        "name": "Blanda såsen",
+        "instruction": "Rör ihop {{soja}}, {{honung}} och {{ingefara}}.",
+        "stepIds": [
+          "steg-sas"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 180,
+        "prep": "flexible"
+      },
+      {
+        "id": "stek",
+        "name": "Stek kyckling och grönsaker",
+        "instruction": "Hetta upp {{olja:0.5}}. Stek kycklingen gyllene på hög värme och lägg upp den. Fräs sedan grönsakerna i {{olja:0.5}}.",
+        "stepIds": [
+          "steg-stek"
+        ],
+        "dependencies": [
+          "skar-gront",
+          "skar-kyckling",
+          "blanda-sas"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 600,
+        "timeScaling": "batch",
+        "batchServings": 4,
+        "resources": [
+          {
+            "resourceId": "panna"
+          },
+          {
+            "resourceId": "platta"
+          }
+        ],
+        "readyCondition": "Kycklingen är gyllene och grönsakerna har lite tuggmotstånd.",
+        "priority": 1
+      },
+      {
+        "id": "sjud",
+        "name": "Såsen sjuder",
+        "instruction": "Lägg tillbaka kycklingen, häll i såsen och låt sjuda i 4 minuter. Rör om någon gång.",
+        "stepIds": [
+          "steg-sjud"
+        ],
+        "dependencies": [
+          "stek"
+        ],
+        "kind": "passive",
+        "attention": "monitor",
+        "monitorIntervalSec": 120,
+        "durationSec": 240,
+        "durationEstimated": false,
+        "originalTimeText": "4 minuter",
+        "resources": [
+          {
+            "resourceId": "panna"
+          },
+          {
+            "resourceId": "platta"
+          }
+        ],
+        "readyCondition": "Kycklingen är genomstekt och såsen är blank.",
+        "priority": 3
+      },
+      {
+        "id": "ris-kontroll",
+        "name": "Kontrollera riset",
+        "instruction": "Smaka på riset och fluffa det med en gaffel.",
+        "stepIds": [
+          "steg-ris",
+          "steg-servera"
+        ],
+        "dependencies": [
+          "ris-kok"
+        ],
+        "kind": "check",
+        "attention": "hands-on",
+        "durationSec": 60,
+        "readyCondition": "Riset är mjukt utan hård kärna."
+      },
+      {
+        "id": "servera",
+        "name": "Servera",
+        "instruction": "Lägg upp riset med kyckling och grönsaker. Strö över {{sesam}}.",
+        "stepIds": [
+          "steg-servera"
+        ],
+        "dependencies": [
+          "sjud",
+          "ris-kontroll"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 120
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "omslag",
+      "path": "images/exempel-ingefarskyckling/cover.webp",
+      "role": "cover",
+      "altSv": "Illustration: en skål med ris, kyckling, broccoli och morot"
+    },
+    {
+      "id": "bild-sas",
+      "path": "images/exempel-ingefarskyckling/step-sas.webp",
+      "role": "step",
+      "stepIds": [
+        "steg-sas"
+      ],
+      "altSv": "Illustration: sås i en liten skål med ingefära bredvid"
+    }
+  ],
+  "categories": {
+    "cuisine": [
+      "Japanskt"
+    ],
+    "mainIngredient": [
+      "Kyckling"
+    ],
+    "dishType": [
+      "Huvudrätt"
+    ],
+    "usage": [
+      "Vardag"
+    ],
+    "method": [
+      "Stekning"
+    ],
+    "properties": [],
+    "keywords": [
+      "ris",
+      "ingefära"
+    ]
+  },
+  "equipment": [
+    {
+      "name": "Kastrull med lock"
+    },
+    {
+      "name": "Stor stekpanna"
+    }
+  ],
+  "quality": {
+    "warnings": [
+      "Exempelrecept: priser och näringsvärden är påhittade."
+    ],
+    "aiEstimated": [
+      "Matlagningsplanen och arbetstiderna är uppskattade."
+    ]
+  }
+}

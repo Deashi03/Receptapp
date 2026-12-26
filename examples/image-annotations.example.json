@@ -1,0 +1,17 @@
+{
+  "format": "receptapp-image-annotations",
+  "schemaVersion": "1.0",
+  "recipeId": "exempel-tomatsoppa",
+  "annotations": [
+    {
+      "imageId": "bild-platt",
+      "role": "step",
+      "stepIds": [
+        "rosta"
+      ],
+      "altSv": "Halverade tomater och lök på en ugnsplåt",
+      "explanation": "Plåten och de skurna grönsakerna stämmer med steget där de rostas.",
+      "confidence": "high"
+    }
+  ]
+}
