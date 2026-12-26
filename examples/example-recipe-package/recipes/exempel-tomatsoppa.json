@@ -1,0 +1,563 @@
+{
+  "id": "exempel-tomatsoppa",
+  "schemaVersion": "1.0",
+  "titleSv": "Rostad tomatsoppa med krutonger",
+  "createdAt": "2026-12-26T12:00:00.000Z",
+  "updatedAt": "2026-12-26T12:00:00.000Z",
+  "isExample": true,
+  "source": {
+    "type": "own",
+    "name": "Receptappens exempelrecept",
+    "processedAt": "2026-12-26",
+    "note": "Skrivet för appen. Fritt att använda."
+  },
+  "description": "Tomater, lök och vitlök rostas mörka i ugnen och mixas till en fyllig soppa.",
+  "servings": {
+    "base": 4,
+    "yieldText": "cirka 1,5 liter"
+  },
+  "time": {
+    "activeMin": 20,
+    "totalMin": 60,
+    "estimated": true,
+    "basis": "Uppskattat från matlagningsplanen."
+  },
+  "difficulty": "easy",
+  "ingredientGroups": [
+    {
+      "id": "soppa",
+      "name": "Soppa",
+      "ingredients": [
+        {
+          "id": "tomat",
+          "name": "Tomat",
+          "normalizedName": "tomat",
+          "aliases": [
+            "tomater"
+          ],
+          "amount": 1.2,
+          "unit": "kg",
+          "department": "frukt-gront",
+          "price": {
+            "productName": "Tomater (exempel)",
+            "options": [
+              {
+                "amount": 500,
+                "unit": "g",
+                "priceSek": 24.9
+              },
+              {
+                "amount": 1,
+                "unit": "kg",
+                "priceSek": 39.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 20,
+              "proteinG": 0.9,
+              "carbsG": 3.5,
+              "fatG": 0.2,
+              "fiberG": 1.3,
+              "sugarsG": 2.7,
+              "saturatedFatG": 0,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "gul-lok",
+          "name": "Gul lök",
+          "namePlural": "Gula lökar",
+          "normalizedName": "gul lök",
+          "amount": 2,
+          "unit": "st",
+          "gramsPerPiece": 110,
+          "department": "frukt-gront",
+          "price": {
+            "productName": "Gul lök (exempel)",
+            "options": [
+              {
+                "amount": 1,
+                "unit": "kg",
+                "priceSek": 12.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 40,
+              "proteinG": 1.2,
+              "carbsG": 8,
+              "fatG": 0.1,
+              "fiberG": 1.8,
+              "sugarsG": 5,
+              "saturatedFatG": 0,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "vitlok",
+          "name": "Vitlöksklyfta",
+          "namePlural": "Vitlöksklyftor",
+          "normalizedName": "vitlök",
+          "amount": 4,
+          "unit": "st",
+          "gramsPerPiece": 4,
+          "department": "frukt-gront",
+          "price": {
+            "productName": "Vitlök (exempel)",
+            "options": [
+              {
+                "amount": 100,
+                "unit": "g",
+                "priceSek": 9.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 140,
+              "proteinG": 6,
+              "carbsG": 28,
+              "fatG": 0.2,
+              "fiberG": 2,
+              "sugarsG": 1,
+              "saturatedFatG": 0,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "olivolja",
+          "name": "Olivolja",
+          "normalizedName": "olivolja",
+          "amount": 3,
+          "unit": "msk",
+          "density": 0.92,
+          "department": "torrvaror",
+          "price": {
+            "productName": "Olivolja (exempel)",
+            "options": [
+              {
+                "amount": 500,
+                "unit": "ml",
+                "priceSek": 79.9
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 884,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 100,
+              "fiberG": 0,
+              "sugarsG": 0,
+              "saturatedFatG": 14,
+              "saltG": 0
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        },
+        {
+          "id": "buljong",
+          "name": "Grönsaksbuljong",
+          "normalizedName": "grönsaksbuljong",
+          "specification": "färdigblandad",
+          "amount": 5,
+          "unit": "dl",
+          "department": "torrvaror"
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "normalizedName": "salt",
+          "scaling": {
+            "type": "toTaste",
+            "instruction": "efter smak"
+          },
+          "essential": false,
+          "department": "torrvaror",
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0,
+              "fiberG": 0,
+              "sugarsG": 0,
+              "saturatedFatG": 0,
+              "saltG": 100
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        }
+      ]
+    },
+    {
+      "id": "krutonger",
+      "name": "Krutonger",
+      "ingredients": [
+        {
+          "id": "brod",
+          "name": "Surdegsbröd",
+          "normalizedName": "surdegsbröd",
+          "amount": 200,
+          "unit": "g",
+          "department": "ovrigt",
+          "price": {
+            "productName": "Surdegsbröd (exempel)",
+            "options": [
+              {
+                "amount": 500,
+                "unit": "g",
+                "priceSek": 42
+              }
+            ],
+            "store": "Exempelbutiken (påhittad)",
+            "date": "2026-12-26",
+            "sourceNote": "Påhittat pris för test. Inte från någon butik.",
+            "status": "example"
+          },
+          "nutrition": {
+            "basis": {
+              "amount": 100,
+              "unit": "g"
+            },
+            "values": {
+              "energyKcal": 240,
+              "proteinG": 8,
+              "carbsG": 48,
+              "fatG": 1.2,
+              "fiberG": 3,
+              "sugarsG": 2,
+              "saturatedFatG": 0.2,
+              "saltG": 1.2
+            },
+            "form": "raw",
+            "sourceName": "Avrundade exempelvärden för test",
+            "date": "2026-12-26",
+            "status": "example"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "ugn",
+      "title": "Värm ugnen",
+      "text": "Sätt ugnen på 220 °C."
+    },
+    {
+      "id": "rosta",
+      "title": "Rosta grönsakerna",
+      "text": "Halvera {{tomat}} och klyfta {{gul-lok}}. Lägg på en plåt med {{vitlok}} och {{olivolja:0.67}}. Rosta i 35 minuter.",
+      "timers": [
+        {
+          "id": "timer-rosta",
+          "label": "Grönsakerna rostar",
+          "durationSec": 2100,
+          "readyCondition": "Tomaterna är mjuka med mörka kanter."
+        }
+      ]
+    },
+    {
+      "id": "krutong",
+      "title": "Gör krutonger",
+      "text": "Tärna {{brod}} och rosta gyllene i {{olivolja:0.33}} i en stekpanna."
+    },
+    {
+      "id": "mixa",
+      "title": "Mixa soppan",
+      "text": "Häll grönsakerna i en gryta med {{buljong}}. Mixa slätt och värm upp. Smaka av med {{salt}}."
+    },
+    {
+      "id": "servera",
+      "title": "Servera",
+      "text": "Servera soppan med krutongerna på toppen."
+    }
+  ],
+  "plan": {
+    "basis": "Uppskattad arbetsordning. Ugnstiden kommer från receptet.",
+    "resources": [
+      {
+        "id": "ugn",
+        "name": "Ugn",
+        "count": 1
+      },
+      {
+        "id": "panna",
+        "name": "Stekpanna",
+        "count": 1
+      },
+      {
+        "id": "gryta",
+        "name": "Gryta",
+        "count": 1
+      },
+      {
+        "id": "platta",
+        "name": "Spisplatta",
+        "count": 2
+      }
+    ],
+    "tasks": [
+      {
+        "id": "t-ugn",
+        "name": "Ugnen värms",
+        "instruction": "Sätt ugnen på 220 °C.",
+        "stepIds": [
+          "ugn"
+        ],
+        "kind": "passive",
+        "attention": "unattended",
+        "durationSec": 900,
+        "resources": [
+          {
+            "resourceId": "ugn",
+            "temperatureC": 220
+          }
+        ],
+        "readyCondition": "Ugnen har nått 220 °C.",
+        "priority": 3
+      },
+      {
+        "id": "t-skar",
+        "name": "Skär tomater och lök",
+        "instruction": "Halvera {{tomat}} och klyfta {{gul-lok}}. Lägg på plåten med {{vitlok}} och {{olivolja:0.67}}.",
+        "stepIds": [
+          "rosta"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 480,
+        "timeScaling": "portion",
+        "prep": "before"
+      },
+      {
+        "id": "t-rosta",
+        "name": "Grönsakerna rostar",
+        "instruction": "Ställ in plåten mitt i ugnen och rosta i 35 minuter.",
+        "stepIds": [
+          "rosta"
+        ],
+        "dependencies": [
+          "t-ugn",
+          "t-skar"
+        ],
+        "kind": "passive",
+        "attention": "unattended",
+        "durationSec": 2100,
+        "durationEstimated": false,
+        "originalTimeText": "35 minuter",
+        "resources": [
+          {
+            "resourceId": "ugn",
+            "temperatureC": 220
+          }
+        ],
+        "readyCondition": "Tomaterna är mjuka med mörka kanter.",
+        "priority": 3
+      },
+      {
+        "id": "t-tarna",
+        "name": "Tärna brödet",
+        "instruction": "Tärna {{brod}}.",
+        "stepIds": [
+          "krutong"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 180,
+        "timeScaling": "portion",
+        "prep": "flexible"
+      },
+      {
+        "id": "t-krutong",
+        "name": "Rosta krutonger",
+        "instruction": "Rosta brödet gyllene i {{olivolja:0.33}}. Rör ofta.",
+        "stepIds": [
+          "krutong"
+        ],
+        "dependencies": [
+          "t-tarna"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 360,
+        "prep": "timeCritical",
+        "maxWaitSec": 900,
+        "resources": [
+          {
+            "resourceId": "panna"
+          },
+          {
+            "resourceId": "platta"
+          }
+        ],
+        "readyCondition": "Brödet är gyllene och krispigt."
+      },
+      {
+        "id": "t-mixa",
+        "name": "Mixa och värm soppan",
+        "instruction": "Häll grönsakerna i grytan med {{buljong}}. Mixa slätt, värm upp och smaka av med {{salt}}.",
+        "stepIds": [
+          "mixa"
+        ],
+        "dependencies": [
+          "t-rosta"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 420,
+        "resources": [
+          {
+            "resourceId": "gryta"
+          },
+          {
+            "resourceId": "platta"
+          }
+        ],
+        "readyCondition": "Soppan är slät och rykande het."
+      },
+      {
+        "id": "t-servera",
+        "name": "Servera",
+        "instruction": "Häll upp soppan och toppa med krutongerna.",
+        "stepIds": [
+          "servera"
+        ],
+        "dependencies": [
+          "t-mixa",
+          "t-krutong"
+        ],
+        "kind": "active",
+        "attention": "hands-on",
+        "durationSec": 60
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "omslag",
+      "path": "images/exempel-tomatsoppa/cover.webp",
+      "role": "cover",
+      "altSv": "Illustration: tomatsoppa med krutonger i en djup tallrik"
+    },
+    {
+      "id": "bild-platt",
+      "path": "images/exempel-tomatsoppa/step-rosta.webp",
+      "role": "step",
+      "stepIds": [
+        "rosta"
+      ],
+      "altSv": "Illustration: halverade tomater och lök på en ugnsplåt"
+    }
+  ],
+  "categories": {
+    "cuisine": [
+      "Europeiskt"
+    ],
+    "mainIngredient": [
+      "Tomat"
+    ],
+    "dishType": [
+      "Soppa"
+    ],
+    "usage": [
+      "Vardag"
+    ],
+    "method": [
+      "Ugn"
+    ],
+    "properties": [
+      "Vegetariskt"
+    ],
+    "keywords": [
+      "krutonger"
+    ]
+  },
+  "equipment": [
+    {
+      "name": "Ugnsplåt"
+    },
+    {
+      "name": "Gryta"
+    },
+    {
+      "name": "Stekpanna"
+    },
+    {
+      "name": "Stavmixer"
+    }
+  ],
+  "quality": {
+    "warnings": [
+      "Exempelrecept: priser och näringsvärden är påhittade."
+    ],
+    "aiEstimated": [
+      "Matlagningsplanen och arbetstiderna är uppskattade."
+    ],
+    "missing": [
+      "Pris och näring för grönsaksbuljongen saknas med avsikt, för att visa ofullständiga uppgifter."
+    ]
+  }
+}

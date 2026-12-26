@@ -1,0 +1,24 @@
+{
+  "format": "receptapp-data-update",
+  "schemaVersion": "1.0",
+  "recipeId": "exempel-tomatsoppa",
+  "baseUpdatedAt": "2026-12-26T12:00:00.000Z",
+  "ingredients": [
+    {
+      "ingredientId": "buljong",
+      "price": {
+        "productName": "Buljong (exempel)",
+        "options": [
+          {
+            "amount": 1,
+            "unit": "l",
+            "priceSek": 22
+          }
+        ],
+        "store": "Exempelbutiken (påhittad)",
+        "date": "2026-12-26",
+        "status": "example"
+      }
+    }
+  ]
+}

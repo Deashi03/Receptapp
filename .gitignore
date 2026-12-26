@@ -1,0 +1,13 @@
+node_modules/
+dist/
+public/ai/
+test-results/
+playwright-report/
+*.local
+.env*
+.DS_Store
+# Privata recept, säkerhetskopior och råmaterial hör aldrig hemma i repot
+/private/
+/*.zip
+receptapp-backup-*
+receptpaket-*

@@ -1,0 +1,46 @@
+{
+  "id": "exempel-havregrynsgrot",
+  "schemaVersion": "1.0",
+  "titleSv": "Havregrynsgröt",
+  "isExample": true,
+  "servings": {
+    "base": 1
+  },
+  "ingredientGroups": [
+    {
+      "id": "grot",
+      "ingredients": [
+        {
+          "id": "havregryn",
+          "name": "Havregryn",
+          "amount": 1,
+          "unit": "dl",
+          "department": "torrvaror"
+        },
+        {
+          "id": "vatten",
+          "name": "Vatten",
+          "amount": 2,
+          "unit": "dl",
+          "essential": false
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "scaling": {
+            "type": "toTaste",
+            "instruction": "en nypa"
+          },
+          "essential": false,
+          "department": "torrvaror"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "koka",
+      "text": "Blanda {{havregryn}}, {{vatten}} och {{salt}} i en kastrull. Koka upp och låt sjuda några minuter under omrörning."
+    }
+  ]
+}

@@ -1,0 +1,1924 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receptapp recept 1.0",
+  "description": "En receptfil: recipes/<id>.json i ett paket, eller en fristående JSON-fil utan bilder.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "titleSv": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "originalTitle": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "originalLanguage": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 50
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "alternativeTitles": {
+      "default": [],
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "createdAt": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ].*)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "updatedAt": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ].*)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "isExample": {
+      "default": false,
+      "type": "boolean"
+    },
+    "source": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "type": {
+          "default": "other",
+          "type": "string",
+          "enum": [
+            "book",
+            "web",
+            "pdf",
+            "photo",
+            "handwritten",
+            "ai",
+            "own",
+            "other"
+          ]
+        },
+        "name": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 300
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "author": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https?:\\/\\/"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 50
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "processedAt": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ].*)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "description": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 2000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "servings": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 200
+        },
+        "yieldText": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "base"
+      ]
+    },
+    "time": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "originalText": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 300
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activeMin": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "totalMin": {
+          "default": null,
+          "description": "Total tid exklusive framförhållning",
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "advanceMin": {
+          "default": null,
+          "description": "Framförhållning, t.ex. marinering",
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "advanceNote": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 300
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimated": {
+          "default": true,
+          "type": "boolean"
+        },
+        "basis": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "difficulty": {
+      "default": "unknown",
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "advanced",
+        "unknown"
+      ]
+    },
+    "ingredientGroups": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+          },
+          "name": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ingredients": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "Svenskt namn så som det ska visas"
+                },
+                "namePlural": {
+                  "default": null,
+                  "description": "Pluralform för styckvaror, t.ex. \"morötter\". Används när mängden är större än 1 st.",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "normalizedName": {
+                  "default": null,
+                  "description": "Grundform i gemener, t.ex. \"gul lök\". Används för sök och inköp.",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "aliases": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "amount": {
+                  "default": null,
+                  "description": "Mängd för basportionerna. null när mängden inte är numerisk.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "amountMax": {
+                  "default": null,
+                  "description": "Övre gräns om källan anger ett intervall",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "default": null,
+                  "description": "null för \"efter smak\" och liknande",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "g",
+                        "kg",
+                        "ml",
+                        "dl",
+                        "l",
+                        "krm",
+                        "tsk",
+                        "msk",
+                        "st"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "scaling": {
+                  "default": {
+                    "type": "linear",
+                    "instruction": null,
+                    "table": []
+                  },
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "default": "linear",
+                      "type": "string",
+                      "enum": [
+                        "linear",
+                        "fixed",
+                        "manual",
+                        "toTaste",
+                        "custom"
+                      ]
+                    },
+                    "instruction": {
+                      "default": null,
+                      "description": "Visas för manual och toTaste, t.ex. \"efter smak\"",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 300
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "table": {
+                      "default": [],
+                      "description": "Bara för custom: mängd per portionsantal",
+                      "maxItems": 30,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "servings": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "amount": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        },
+                        "required": [
+                          "servings",
+                          "amount"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "optional": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "specification": {
+                  "default": null,
+                  "description": "T.ex. färsk, fryst, torkad, finhackad",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "note": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 500
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "originalText": {
+                  "default": null,
+                  "description": "Källans egen måttangivelse",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "conversionUncertain": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "density": {
+                  "default": null,
+                  "description": "g per ml. Bara med känt underlag.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "gramsPerPiece": {
+                  "default": null,
+                  "description": "g per styck. Bara med känt underlag.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "department": {
+                  "default": "ovrigt",
+                  "type": "string",
+                  "enum": [
+                    "frukt-gront",
+                    "mejeri",
+                    "kott-fisk",
+                    "torrvaror",
+                    "frys",
+                    "ovrigt"
+                  ]
+                },
+                "essential": {
+                  "default": true,
+                  "description": "false för småvaror som inte avgör om rätten går att laga",
+                  "type": "boolean"
+                },
+                "price": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "productName": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "options": {
+                          "minItems": 1,
+                          "maxItems": 12,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "amount": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "description": "Förpackningens innehåll i angiven enhet"
+                              },
+                              "unit": {
+                                "type": "string",
+                                "enum": [
+                                  "g",
+                                  "kg",
+                                  "ml",
+                                  "dl",
+                                  "l",
+                                  "krm",
+                                  "tsk",
+                                  "msk",
+                                  "st"
+                                ]
+                              },
+                              "priceSek": {
+                                "type": "number",
+                                "minimum": 0,
+                                "description": "Pris för hela förpackningen i kronor"
+                              },
+                              "comparePriceText": {
+                                "default": null,
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 100
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "offerText": {
+                                "default": null,
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "offerValidUntil": {
+                                "default": null,
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ].*)?$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "amount",
+                              "unit",
+                              "priceSek"
+                            ]
+                          }
+                        },
+                        "store": {
+                          "default": null,
+                          "description": "Referensbutik. null om butik inte är känd.",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "date": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ].*)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "url": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 2000,
+                              "pattern": "^https?:\\/\\/"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "sourceNote": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "status": {
+                          "default": "estimate",
+                          "type": "string",
+                          "enum": [
+                            "verified",
+                            "estimate",
+                            "example",
+                            "manual"
+                          ]
+                        },
+                        "stale": {
+                          "default": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "productName",
+                        "options"
+                      ],
+                      "description": "Prisunderlag för en ingrediens"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "nutrition": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "basis": {
+                          "type": "object",
+                          "properties": {
+                            "amount": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "g",
+                                "kg",
+                                "ml",
+                                "dl",
+                                "l",
+                                "krm",
+                                "tsk",
+                                "msk",
+                                "st"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "amount",
+                            "unit"
+                          ],
+                          "description": "Vanligen 100 g eller 100 ml"
+                        },
+                        "values": {
+                          "type": "object",
+                          "properties": {
+                            "energyKcal": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "proteinG": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "carbsG": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "fatG": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "fiberG": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "sugarsG": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "saturatedFatG": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "saltG": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "description": "null = uppgift saknas. 0 används bara när källan faktiskt anger noll."
+                        },
+                        "form": {
+                          "default": "unknown",
+                          "type": "string",
+                          "enum": [
+                            "raw",
+                            "cooked",
+                            "unknown"
+                          ]
+                        },
+                        "consumedShare": {
+                          "default": 1,
+                          "description": "Andel som faktiskt äts, t.ex. 0.3 för marinad som hälls av",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "sourceName": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "url": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 2000,
+                              "pattern": "^https?:\\/\\/"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "date": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ].*)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "status": {
+                          "default": "estimate",
+                          "type": "string",
+                          "enum": [
+                            "verified",
+                            "estimate",
+                            "example",
+                            "manual"
+                          ]
+                        },
+                        "stale": {
+                          "default": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "basis",
+                        "values"
+                      ],
+                      "description": "Näringsunderlag för en ingrediens"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "ingredients"
+        ]
+      }
+    },
+    "steps": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+          },
+          "title": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000,
+            "description": "Instruktion. {{ingrediens-id}} ersätts med skalad mängd och namn, {{ingrediens-id:0.5}} med halva mängden."
+          },
+          "tip": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timers": {
+            "default": [],
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "durationSec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1209600
+                },
+                "durationMaxSec": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "readyCondition": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 500
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "remindEverySec": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "durationSec"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ]
+      }
+    },
+    "plan": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "resources": {
+              "default": [],
+              "maxItems": 40,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "count": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              }
+            },
+            "tasks": {
+              "minItems": 1,
+              "maxItems": 150,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "instruction": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "description": "Samma {{ingrediens-id}}-syntax som i steg"
+                  },
+                  "stepIds": {
+                    "default": [],
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+                    }
+                  },
+                  "dependencies": {
+                    "default": [],
+                    "description": "Task-ID:n som måste vara klara innan momentet kan börja",
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+                    }
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "passive",
+                      "check"
+                    ]
+                  },
+                  "durationSec": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1209600
+                  },
+                  "durationMaxSec": {
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "durationEstimated": {
+                    "default": true,
+                    "description": "false om tiden står i källan",
+                    "type": "boolean"
+                  },
+                  "originalTimeText": {
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "timeScaling": {
+                    "default": "fixed",
+                    "type": "string",
+                    "enum": [
+                      "fixed",
+                      "portion",
+                      "batch",
+                      "manual"
+                    ]
+                  },
+                  "batchServings": {
+                    "default": null,
+                    "description": "Portioner per omgång när timeScaling är batch",
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "resources": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "resourceId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+                        },
+                        "count": {
+                          "default": 1,
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        "temperatureC": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "resourceId"
+                      ]
+                    }
+                  },
+                  "attention": {
+                    "type": "string",
+                    "enum": [
+                      "hands-on",
+                      "monitor",
+                      "unattended"
+                    ]
+                  },
+                  "monitorIntervalSec": {
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "optional": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "prep": {
+                    "default": null,
+                    "description": "Bara för förberedelser: före start, när som helst under tillagningen, eller strax före användning",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "before",
+                          "flexible",
+                          "timeCritical"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "readyCondition": {
+                    "default": null,
+                    "description": "Hur man ser att momentet är klart",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "timers": {
+                    "default": [],
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "durationSec": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 1209600
+                        },
+                        "durationMaxSec": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "readyCondition": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "remindEverySec": {
+                          "default": null,
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "durationSec"
+                      ]
+                    }
+                  },
+                  "priority": {
+                    "default": 0,
+                    "description": "3 = måste ske direkt när det går",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maxWaitSec": {
+                    "default": null,
+                    "description": "Längsta tid resultatet bör vänta på nästa moment",
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "advance": {
+                    "default": false,
+                    "description": "Lång framförhållning, t.ex. marinering över natten",
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "instruction",
+                  "kind",
+                  "durationSec",
+                  "attention"
+                ]
+              }
+            },
+            "basis": {
+              "default": null,
+              "description": "Vad planen och tiderna bygger på",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "needsReview": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "tasks"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "images": {
+      "default": [],
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Relativ sökväg i paketet, t.ex. images/<recept-id>/cover.webp"
+          },
+          "role": {
+            "default": "other",
+            "type": "string",
+            "enum": [
+              "cover",
+              "ingredient",
+              "prep",
+              "step",
+              "result",
+              "other"
+            ]
+          },
+          "stepIds": {
+            "default": [],
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+            }
+          },
+          "altSv": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "origin": {
+            "default": "source",
+            "type": "string",
+            "enum": [
+              "source",
+              "user"
+            ]
+          },
+          "placement": {
+            "default": "certain",
+            "type": "string",
+            "enum": [
+              "certain",
+              "needsReview"
+            ]
+          },
+          "cropNote": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "path"
+        ]
+      }
+    },
+    "categories": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "cuisine": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "mainIngredient": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "dishType": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "usage": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "method": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "properties": {
+          "default": [],
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "keywords": {
+          "default": [],
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "equipment": {
+      "default": [],
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "count": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "priceScenarios": {
+      "default": [],
+      "description": "Hela satsens kostnad per portionsantal. Används bara när råvarupriserna inte räcker.",
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "servings": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "ingredientCostSek": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "purchaseCostSek": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "store": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ].*)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "stale": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "servings",
+          "basis"
+        ]
+      }
+    },
+    "nutritionEstimate": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "perServing": {
+              "type": "object",
+              "properties": {
+                "energyKcal": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "proteinG": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "carbsG": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "fatG": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "fiberG": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "sugarsG": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "saturatedFatG": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "saltG": {
+                  "default": null,
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "description": "null = uppgift saknas. 0 används bara när källan faktiskt anger noll."
+            },
+            "servings": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Antal portioner som uppgiften bygger på"
+            },
+            "sourceName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "url": {
+              "default": null,
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "pattern": "^https?:\\/\\/"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "date": {
+              "default": null,
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ].*)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "stale": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "perServing",
+            "servings",
+            "sourceName"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quality": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "warnings": {
+          "default": [],
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "missing": {
+          "default": [],
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "aiEstimated": {
+          "default": [],
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "needsReview": {
+          "default": [],
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "id",
+    "schemaVersion",
+    "titleSv",
+    "servings",
+    "ingredientGroups",
+    "steps"
+  ]
+}
