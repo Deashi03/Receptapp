@@ -19,10 +19,16 @@ export function tokensIn(text: string): TokenRef[] {
 
 const lowerFirst = (s: string) => (/^[A-ZÅÄÖ][a-zåäö]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s)
 
+/** Namnet i rätt numerus: "1 morot" men "2 morötter". */
+export function displayName(ing: Ingredient, servings: number, base: number, share = 1): string {
+  const s = scaleIngredient(ing, servings, base)
+  return ing.namePlural && ing.unit === 'st' && s.amount !== null && (s.amountMax ?? s.amount) * share > 1 ? ing.namePlural : ing.name
+}
+
 export function ingredientPhrase(ing: Ingredient, servings: number, base: number, share = 1): string {
   const s = scaleIngredient(ing, servings, base)
   const qty = ing.scaling.type === 'toTaste' ? '' : formatScaled(s, share)
-  const name = lowerFirst(ing.name)
+  const name = lowerFirst(displayName(ing, servings, base, share))
   if (!qty) return name
   return s.needsJudgement ? `${qty} ${name} (${s.instruction})` : `${qty} ${name}`
 }

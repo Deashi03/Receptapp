@@ -68,9 +68,9 @@ const rice: RecipeInput = {
       name: 'Kyckling och grönsaker',
       ingredients: [
         { id: 'kyckling', name: 'Kycklinglårfilé', normalizedName: 'kycklinglårfilé', aliases: ['kycklinglår'], amount: 600, unit: 'g', department: 'kott-fisk', price: price('Kycklinglårfilé', [700, 'g', 89.9], [1000, 'g', 109]), nutrition: nutrition('g', [160, 18, 0, 10, 0, 0, 3, 0.2]) },
-        { id: 'morot', name: 'Morot', normalizedName: 'morot', aliases: ['morötter'], amount: 2, unit: 'st', gramsPerPiece: 80, department: 'frukt-gront', price: price('Morötter', [1, 'kg', 14.9]), nutrition: nutrition('g', [38, 0.6, 7.6, 0.2, 2.5, 5, 0, 0.1]) },
+        { id: 'morot', name: 'Morot', namePlural: 'Morötter', normalizedName: 'morot', aliases: ['morötter'], amount: 2, unit: 'st', gramsPerPiece: 80, department: 'frukt-gront', price: price('Morötter', [1, 'kg', 14.9]), nutrition: nutrition('g', [38, 0.6, 7.6, 0.2, 2.5, 5, 0, 0.1]) },
         { id: 'broccoli', name: 'Broccoli', normalizedName: 'broccoli', amount: 250, unit: 'g', department: 'frukt-gront', price: price('Broccoli', [250, 'g', 17.9]), nutrition: nutrition('g', [34, 3.5, 3.5, 0.4, 3, 1.7, 0.1, 0]) },
-        { id: 'vitlok', name: 'Vitlöksklyfta', normalizedName: 'vitlök', amount: 2, unit: 'st', gramsPerPiece: 4, department: 'frukt-gront', price: price('Vitlök', [100, 'g', 9.9]), nutrition: nutrition('g', [140, 6, 28, 0.2, 2, 1, 0, 0]) },
+        { id: 'vitlok', name: 'Vitlöksklyfta', namePlural: 'Vitlöksklyftor', normalizedName: 'vitlök', amount: 2, unit: 'st', gramsPerPiece: 4, department: 'frukt-gront', price: price('Vitlök', [100, 'g', 9.9]), nutrition: nutrition('g', [140, 6, 28, 0.2, 2, 1, 0, 0]) },
         { id: 'olja', name: 'Rapsolja', normalizedName: 'rapsolja', amount: 2, unit: 'msk', scaling: { type: 'fixed' }, density: 0.92, essential: false, department: 'torrvaror', price: price('Rapsolja', [500, 'ml', 29.9]), nutrition: nutrition('g', [884, 0, 0, 100, 0, 0, 7, 0]) },
         { id: 'sesam', name: 'Sesamfrön', normalizedName: 'sesamfrö', scaling: { type: 'toTaste', instruction: 'efter smak' }, optional: true, essential: false, department: 'torrvaror' },
       ],
@@ -130,8 +130,8 @@ const soup: RecipeInput = {
       name: 'Soppa',
       ingredients: [
         { id: 'tomat', name: 'Tomat', normalizedName: 'tomat', aliases: ['tomater'], amount: 1.2, unit: 'kg', department: 'frukt-gront', price: price('Tomater', [500, 'g', 24.9], [1, 'kg', 39.9]), nutrition: nutrition('g', [20, 0.9, 3.5, 0.2, 1.3, 2.7, 0, 0]) },
-        { id: 'gul-lok', name: 'Gul lök', normalizedName: 'gul lök', amount: 2, unit: 'st', gramsPerPiece: 110, department: 'frukt-gront', price: price('Gul lök', [1, 'kg', 12.9]), nutrition: nutrition('g', [40, 1.2, 8, 0.1, 1.8, 5, 0, 0]) },
-        { id: 'vitlok', name: 'Vitlöksklyfta', normalizedName: 'vitlök', amount: 4, unit: 'st', gramsPerPiece: 4, department: 'frukt-gront', price: price('Vitlök', [100, 'g', 9.9]), nutrition: nutrition('g', [140, 6, 28, 0.2, 2, 1, 0, 0]) },
+        { id: 'gul-lok', name: 'Gul lök', namePlural: 'Gula lökar', normalizedName: 'gul lök', amount: 2, unit: 'st', gramsPerPiece: 110, department: 'frukt-gront', price: price('Gul lök', [1, 'kg', 12.9]), nutrition: nutrition('g', [40, 1.2, 8, 0.1, 1.8, 5, 0, 0]) },
+        { id: 'vitlok', name: 'Vitlöksklyfta', namePlural: 'Vitlöksklyftor', normalizedName: 'vitlök', amount: 4, unit: 'st', gramsPerPiece: 4, department: 'frukt-gront', price: price('Vitlök', [100, 'g', 9.9]), nutrition: nutrition('g', [140, 6, 28, 0.2, 2, 1, 0, 0]) },
         { id: 'olivolja', name: 'Olivolja', normalizedName: 'olivolja', amount: 3, unit: 'msk', density: 0.92, department: 'torrvaror', price: price('Olivolja', [500, 'ml', 79.9]), nutrition: nutrition('g', [884, 0, 0, 100, 0, 0, 14, 0]) },
         { id: 'buljong', name: 'Grönsaksbuljong', normalizedName: 'grönsaksbuljong', specification: 'färdigblandad', amount: 5, unit: 'dl', department: 'torrvaror' },
         { id: 'salt', name: 'Salt', normalizedName: 'salt', scaling: { type: 'toTaste', instruction: 'efter smak' }, essential: false, department: 'torrvaror', nutrition: nutrition('g', [0, 0, 0, 0, 0, 0, 0, 100]) },

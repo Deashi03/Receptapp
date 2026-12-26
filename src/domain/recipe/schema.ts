@@ -4,6 +4,9 @@
  */
 import { z } from 'zod'
 
+// Appens CSP tillåter inte kod som skapas under körning, så Zod får inte försöka.
+z.config({ jitless: true })
+
 export const SCHEMA_VERSION = '1.0'
 
 export const UNITS = ['g', 'kg', 'ml', 'dl', 'l', 'krm', 'tsk', 'msk', 'st'] as const
@@ -106,6 +109,7 @@ export type Department = (typeof DEPARTMENTS)[number]
 export const ingredientSchema = z.object({
   id,
   name: requiredText(200).describe('Svenskt namn så som det ska visas'),
+  namePlural: optText(200).describe('Pluralform för styckvaror, t.ex. "morötter". Används när mängden är större än 1 st.'),
   normalizedName: optText(200).describe('Grundform i gemener, t.ex. "gul lök". Används för sök och inköp.'),
   aliases: z.array(text(200)).max(20).default([]),
   amount: optPositive.describe('Mängd för basportionerna. null när mängden inte är numerisk.'),

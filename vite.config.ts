@@ -30,9 +30,18 @@ function serviceWorker(): Plugin {
   }
 }
 
+/** Bara i det färdiga bygget: utvecklingsserverns snabbladdning kräver inline-skript. */
+const CSP =
+  "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+const contentSecurityPolicy: Plugin = {
+  name: 'receptapp-csp',
+  apply: 'build',
+  transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' }],
+}
+
 export default defineConfig({
   // Relativa sökvägar: samma bygge fungerar på GitHub Pages (/Receptapp/) och på en egen domän.
   base: './',
   define: { __APP_VERSION__: JSON.stringify(version) },
-  plugins: [react(), serviceWorker()],
+  plugins: [react(), contentSecurityPolicy, serviceWorker()],
 })

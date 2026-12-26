@@ -355,6 +355,7 @@
         {
           "id": "morot",
           "name": "Morot",
+          "namePlural": "Morötter",
           "normalizedName": "morot",
           "aliases": [
             "morötter"
@@ -443,6 +444,7 @@
         {
           "id": "vitlok",
           "name": "Vitlöksklyfta",
+          "namePlural": "Vitlöksklyftor",
           "normalizedName": "vitlök",
           "amount": 2,
           "unit": "st",

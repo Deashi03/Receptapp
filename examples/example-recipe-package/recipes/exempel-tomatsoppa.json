@@ -81,6 +81,7 @@
         {
           "id": "gul-lok",
           "name": "Gul lök",
+          "namePlural": "Gula lökar",
           "normalizedName": "gul lök",
           "amount": 2,
           "unit": "st",
@@ -124,6 +125,7 @@
         {
           "id": "vitlok",
           "name": "Vitlöksklyfta",
+          "namePlural": "Vitlöksklyftor",
           "normalizedName": "vitlök",
           "amount": 4,
           "unit": "st",

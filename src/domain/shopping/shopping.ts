@@ -3,6 +3,7 @@ import { baseUnit, convert, dimensionOf, toBase, type Dimension } from '../ingre
 import { choosePackages, type PackageChoice } from '../pricing/pricing'
 import { allIngredients, DEPARTMENTS, type Department, type Price, type Recipe, type Unit } from '../recipe/schema'
 import { normalize } from '../search/normalize'
+import { displayName } from '../recipe/text'
 import { newId } from '../planning/timers'
 
 /** En rad per källa: en ingrediens i ett recept, en egen vara eller en egen justering. */
@@ -34,7 +35,7 @@ export const mergeKey = (name: string, specification: string | null): string =>
 export function entriesFromRecipe(recipe: Recipe, servings: number, now: number): ShoppingEntry[] {
   const batchId = newId()
   return allIngredients(recipe)
-    .filter((i) => !i.optional)
+    .filter((i) => !i.optional && !/(^|\s)(kran)?vatten$/.test(normalize(i.normalizedName ?? i.name)))
     .map((ing) => {
       const need = calculableAmount(ing, servings, recipe.servings.base)
       const scaled = scaleIngredient(ing, servings, recipe.servings.base)
@@ -43,7 +44,7 @@ export function entriesFromRecipe(recipe: Recipe, servings: number, now: number)
       const spec = ing.specification
       return {
         id: newId(),
-        name: ing.name,
+        name: displayName(ing, servings, recipe.servings.base),
         key: mergeKey(ing.normalizedName ?? ing.name, spec),
         amount,
         unit: need?.unit ?? null,

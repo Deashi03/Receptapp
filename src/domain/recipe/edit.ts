@@ -49,7 +49,7 @@ export function reconcileEdit(before: Recipe, after: Recipe, now: string): { rec
       price,
       nutrition,
       // Grundformen, alias och omräkningstal hörde till den gamla råvaran.
-      ...(renamed && o.normalizedName === i.normalizedName ? { normalizedName: null, aliases: [], density: null, gramsPerPiece: null } : {}),
+      ...(renamed && o.normalizedName === i.normalizedName ? { namePlural: null, normalizedName: null, aliases: [], density: null, gramsPerPiece: null } : {}),
     }
   }
   let recipe: Recipe = { ...after, updatedAt: now, ingredientGroups: after.ingredientGroups.map((g) => ({ ...g, ingredients: g.ingredients.map(fix) })) }
